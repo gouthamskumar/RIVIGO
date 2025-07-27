@@ -4,11 +4,15 @@ import os
 import subprocess
 import time
 import threading
+import platform
 
 class DatabaseGenerator:
     def __init__(self, SQLSrcPath):
         self.BASE_DIR = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-        self.SQLITE_EXE = os.path.join(self.BASE_DIR, "database", "bin", "sqlite", "sqlite3.exe")
+        if platform.system() == "Windows":
+            self.SQLITE_EXE = os.path.join(self.BASE_DIR, "database", "bin", "sqlite", "sqlite3.exe")
+        else:
+            self.SQLITE_EXE = "sqlite3"
         self.SQLSrcPath = SQLSrcPath
         self.OutputDBPath = os.path.join(self.BASE_DIR, "database", "generated", "bus_details.db")
 
