@@ -21,20 +21,37 @@ Real-time bus tracking and information system for Kerala commuters and transport
 
 ---
 
+
 ## 🗂️ Project Structure
 
 ```
 where-is-my-bus/
+├── CHANGELOG.MD                  # Project changelog
+├── README.md                      # Project documentation
+├── VERSION                        # Project version info
+├── requirements.txt               # Python dependencies
 ├── database/
-│   ├── bin/sqlite/sqlite3.exe         # SQLite binary (Windows)
-│   ├── generated/bus_details.db       # Generated SQLite database
-│   ├── src/
-│   │   ├── bus_details.sql            # SQL schema and data
-│   │   └── generate_db.py             # Python script to generate DB
+│   ├── bin/
+│   │   └── sqlite/
+│   │       ├── sqlite3.exe        # SQLite binary (Windows)
+│   │       ├── sqldiff.exe        # SQLite diff tool
+│   │       ├── sqlite3_analyzer.exe # SQLite analyzer
+│   │       └── sqlite3_rsync.exe  # SQLite rsync tool
+│   ├── generated/
+│   │   └── bus_details.db         # Generated SQLite database
+│   └── src/
+│       ├── bus_details.sql        # SQL schema and data
+│       └── generate_db.py         # Python script to generate DB
+├── app/
+│   ├── generated/                 # Compiled Java classes
+│   ├── lib/                       # Java dependencies (JARs)
+│   └── src/
+│       ├── Main.java              # Java main entry point
+│       ├── DatabaseManager.java   # Java DB manager
+│       └── Bus.java               # Java Bus class
 ├── scripts/
-│   └── GenerateDataBase.bat           # Batch file for DB generation (optional)
-├── README.md
-└── ... (future enhancements)
+│   ├── GenerateDataBase.bat       # Batch file for DB generation
+│   └── LaunchApp.bat              # Batch file to launch the app
 ```
 
 ---
@@ -47,7 +64,7 @@ where-is-my-bus/
    cd where-is-my-bus
    ```
 2. **Set up Python environment:**
-   - Make sure you have Python 3.x installed
+   - Make sure you have Python 3.11 installed
    - (Optional) Create a virtual environment:
      ```sh
      python -m venv venv
@@ -55,7 +72,7 @@ where-is-my-bus/
      ```
 3. **Install dependencies:**
    ```sh
-   pip install tqdm
+   pip install -r requirements.txt
    ```
 4. **Generate the database:**
    ```sh
@@ -71,6 +88,8 @@ where-is-my-bus/
 - Use the generated `bus_details.db` SQLite database for backend queries or app development.
 - Extend the backend to add APIs or a web interface as needed.
 - Modify `bus_details.sql` and re-run `generate_db.py` to update the database.
+- Refer to `CHANGELOG.MD` for project updates and `VERSION` for version info.
+- All Python dependencies are listed in `requirements.txt`.
 
 ---
 
