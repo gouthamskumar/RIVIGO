@@ -29,11 +29,26 @@ CREATE TABLE timing (
 
 -- Insert sample data
 INSERT INTO bus (bus_id, bus_name) VALUES 
-('B001', 'KSRTC'),
-('B002', 'pappanamcode'),
-('B003', 'thambanoor'),
-('B004', 'Kayamkulam'),
-('B005', 'Road king');
+('B001', 'kasargod fast'),
+('B002', 'Munnar Express'),
+('B003', 'Kasargod express'),
+('B004', 'Thodupuzha swift'),
+('B005', 'Kottayam minnal'),
+('B006', 'Wayanad superfast'),
+('B007', 'calicut express'),
+('B008', 'wayanad minnal'),
+('B009', 'kannur express'),
+('B010', 'Thambanoor fast'),
+('B011', 'Kollam superfast'),
+('B012', 'Varlala express'),
+('B013', 'Kottarakkara city fast'),
+('B014', 'Tvm  express'),
+('B015', 'varkala super swift'),
+('B016', 'sabarimala fast'),
+('B017', 'Kottayam express'),
+('B018', 'Thrissur super fast'),
+('B019', 'kottayam city shuttle');
+
 
 -- Routes for B001
 INSERT INTO route (bus_id, station, stop_order) VALUES
@@ -324,17 +339,17 @@ INSERT INTO route (bus_id, station, stop_order) VALUES
 --Routes for B020
 INSERT INTO route(bus_id,station,stop_order) VALUES
 
-('B019', 'Calicut', 1),
-('B019', 'Karipur', 2),
-('B019', 'Mancheri', 3),
-('B019', 'Malappuram', 4),
-('B019', 'Palakkad', 5),
-('B019', 'Thrissur', 6),
-('B019', 'Chalakkudi', 7),
-('B019', 'Angamaly', 8),
-('B019', 'mavelikkara', 9),
-('B019', 'Thodupuzha', 10),
-('B019', 'Kottayam' , 11);
+('B020', 'Calicut', 1),
+('B020', 'Karipur', 2),
+('B020', 'Mancheri', 3),
+('B020', 'Malappuram', 4),
+('B020', 'Palakkad', 5),
+('B020', 'Thrissur', 6),
+('B020', 'Chalakkudi', 7),
+('B020', 'Angamaly', 8),
+('B020', 'mavelikkara', 9),
+('B020', 'Thodupuzha', 10),
+('B020', 'Kottayam' , 11);
 
 
 
@@ -625,14 +640,14 @@ INSERT INTO timing (bus_id, station, arrival_time) VALUES
 
 -- Timings for B020
 INSERT INTO timing (bus_id, station, arrival_time) VALUES
-('B019', 'Calicut', '06:00'),
-('B019', 'Karipur', '06:40'),
-('B019', 'Mancheri', '07:20'),
-('B019', 'Malappuram', '08:00'),
-('B019', 'Palakkad', '08:40'),
-('B019', 'Thrissur', '09:20'),
-('B019', 'Chalakkudi', '10:00'),
-('B019', 'Angamaly', '10:40'),
-('B019', 'Mavelikkara', '11:20'),
-('B019', 'Thodupuzha', '12:00'),
-('B019', 'Kottayam', '12:40');
+('B020', 'Calicut', '06:00'),
+('B020', 'Karipur', '06:40'),
+('B020', 'Mancheri', '07:20'),
+('B020', 'Malappuram', '08:00'),
+('B020', 'Palakkad', '08:40'),
+('B020', 'Thrissur', '09:20'),
+('B020', 'Chalakkudi', '10:00'),
+('B020', 'Angamaly', '10:40'),
+('B020', 'Mavelikkara', '11:20'),
+('B020', 'Thodupuzha', '12:00'),
+('B020', 'Kottayam', '12:40');
