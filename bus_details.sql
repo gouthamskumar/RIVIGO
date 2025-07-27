@@ -29,11 +29,26 @@ CREATE TABLE timing (
 
 -- Insert sample data
 INSERT INTO bus (bus_id, bus_name) VALUES 
-('B001', 'KSRTC'),
-('B002', 'pappanamcode'),
-('B003', 'thambanoor'),
-('B004', 'Kayamkulam'),
-('B005', 'Road king');
+('B001', 'kasargod fast'),
+('B002', 'Munnar Express'),
+('B003', 'Kasargod express'),
+('B004', 'Thodupuzha swift'),
+('B005', 'Kottayam minnal'),
+('B006', 'Wayanad superfast'),
+('B007', 'calicut express'),
+('B008', 'wayanad minnal'),
+('B009', 'kannur express'),
+('B010', 'Thambanoor fast'),
+('B011', 'Kollam superfast'),
+('B012', 'Varlala express'),
+('B013', 'Kottarakkara city fast'),
+('B014', 'Tvm  express'),
+('B015', 'varkala super swift'),
+('B016', 'sabarimala fast'),
+('B017', 'Kottayam express'),
+('B018', 'Thrissur super fast'),
+('B019', 'kottayam city shuttle');
+
 
 -- Routes for B001
 INSERT INTO route (bus_id, station, stop_order) VALUES
