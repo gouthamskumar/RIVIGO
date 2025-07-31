@@ -1,18 +1,19 @@
+workflow:
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
 
 stages:
   - generate_db
   - build
   - test
 
-default:
+generate_database:
+  stage: generate_db
   image: python:3.11
   before_script:
     - apt-get update && apt-get install -y sqlite3
     - pip install --upgrade pip
     - pip install -r requirements.txt
-
-generate_database:
-  stage: generate_db
   script:
     - rm -f database/generated/bus_details.db
     - python database/src/generate_db.py
@@ -22,8 +23,6 @@ generate_database:
   artifacts:
     paths:
       - database/generated/bus_details.db
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
 
 mvn_build:
   stage: build
@@ -31,13 +30,10 @@ mvn_build:
   script:
     - echo "Building project..."
     - cd app
-    - mvn clean
-    - mvn compile
+    - mvn clean compile
   artifacts:
     paths:
       - app/target/*.jar
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
 
 mvn_test:
   stage: test
@@ -49,6 +45,4 @@ mvn_test:
   artifacts:
     paths:
       - app/target/surefire-reports
-  rules:
-    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
 
