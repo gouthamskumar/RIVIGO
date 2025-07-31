@@ -20,6 +20,7 @@ All notable changes to this project will be documented in this file.
 ### Changed
 - Changed the Name of LaunchApp.bat to BuildApp.bat
 - Added more options in BuildApp such as Compile, Run, Test
+- Extended Pipeline to verify the build
 ### Removed
 - .jar files used to connect to the database
 

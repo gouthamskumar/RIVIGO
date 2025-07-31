@@ -1,5 +1,8 @@
+
 stages:
-  - generate
+  - generate_db
+  - build
+  - test
 
 default:
   image: python:3.11
@@ -9,7 +12,7 @@ default:
     - pip install -r requirements.txt
 
 generate_database:
-  stage: generate
+  stage: generate_db
   script:
     - rm -f database/generated/bus_details.db
     - python database/src/generate_db.py
@@ -19,7 +22,33 @@ generate_database:
   artifacts:
     paths:
       - database/generated/bus_details.db
-    expire_in: 1 hour
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+
+mvn_build:
+  stage: build
+  image: maven:3.9.6-eclipse-temurin-22
+  script:
+    - echo "Building project..."
+    - cd app
+    - mvn clean
+    - mvn compile
+  artifacts:
+    paths:
+      - app/target/*.jar
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+
+mvn_test:
+  stage: test
+  image: maven:3.9.6-eclipse-temurin-22
+  script:
+    - echo "Running tests..."
+    - cd app
+    - mvn verify
+  artifacts:
+    paths:
+      - app/target/surefire-reports
   rules:
     - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
 
