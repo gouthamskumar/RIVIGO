@@ -1,3 +1,4 @@
+package com.whereismybus.utils;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.ResultSet;
@@ -6,8 +7,6 @@ import java.sql.Statement;
 
 public class DatabaseManager {
     private static final String DB_URL = "jdbc:sqlite:../database/generated/bus_details.db";
-
-
     public static Connection connect() {
     try {
         Class.forName("org.sqlite.JDBC"); // Load the SQLite driver

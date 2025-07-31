@@ -86,6 +86,7 @@ where-is-my-bus/
 ## 🛠️ Usage
 
 - Use the generated `bus_details.db` SQLite database for backend queries or app development.
+- Use the Java batch menu (`LaunchApp.bat`) for building, running, and testing the app.
 - Extend the backend to add APIs or a web interface as needed.
 - Modify `bus_details.sql` and re-run `generate_db.py` to update the database.
 - Refer to `CHANGELOG.MD` for project updates and `VERSION` for version info.
@@ -95,11 +96,12 @@ where-is-my-bus/
 
 ## 🗺️ Roadmap
 
-- [ ] Add REST API for bus queries
+- [ ] Add REST API for bus queries (Java backend)
 - [ ] Build a web dashboard for live tracking
 - [ ] Integrate with real-time GPS data
 - [ ] User authentication for operators
 - [ ] Mobile app support
+- [ ] Add CI/CD pipeline for automated builds and tests
 
 ---
 

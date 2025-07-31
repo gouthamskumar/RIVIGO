@@ -12,6 +12,17 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [v0.0.3] - 2025-07-31
+
+### Added
+- Introduced Maven Dependency Management
+- Added Mvn wrapper for cross platform compatibility
+### Changed
+- Changed the Name of LaunchApp.bat to BuildApp.bat
+- Added more options in BuildApp such as Compile, Run, Test
+### Removed
+- .jar files used to connect to the database
+
 ## [v0.0.2] - 2025-07-27
 
 ### Added

@@ -1,3 +1,4 @@
+package com.whereismybus.utils;
 public class Bus {
     int id;
     String name;
