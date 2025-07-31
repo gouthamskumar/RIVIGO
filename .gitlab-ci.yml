@@ -28,9 +28,9 @@ mvn_build:
   stage: build
   image: maven:3.9.6-eclipse-temurin-22
   script:
-    - echo "Building project..."
+    - echo "Creating Package..."
     - cd app
-    - mvn clean compile
+    - mvn clean package
   artifacts:
     paths:
       - app/target/*.jar
