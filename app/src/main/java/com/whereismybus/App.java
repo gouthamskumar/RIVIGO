@@ -1,6 +1,8 @@
-
+package com.whereismybus;
 import java.util.Scanner;
-public class Main {
+
+import com.whereismybus.utils.DatabaseManager;
+public class App{
     public static void main(String[] args) {
         int choice;
 
