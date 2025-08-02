@@ -13,6 +13,7 @@ public class Timewrapper {
 
 
     public int convertToMinutes(String timeStr) {
+        
         timeStr = timeStr.toUpperCase().trim().replaceAll("\\s+", "");
         int hour = Integer.parseInt(timeStr.substring(0, 2));
         int minute = Integer.parseInt(timeStr.substring(3, 5));

@@ -16,6 +16,8 @@ All notable changes to this project will be documented in this file.
 ## [v0.0.4] - 2025-08-02
 
 ### Added
+- Created Fat JAR Executable for portability
+- Automated DB Generation along with build
 - Professional file headers to all major Java and batch files (author, description, etc.)
 - Refactored Java code to use instance-based DatabaseManager and QueryManager
 - Enhanced QueryManager with improved query formatting and time calculations
