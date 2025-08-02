@@ -1,42 +1,61 @@
+/*
+ * Filename      : DatabaseManager.java
+ * Author        : Ananthu Sunil
+ * Created By    : 2025-07-27
+ * Last Modified : 2025-08-02
+ * Description   : Handles database connection and direct queries.
+ */
+
 package com.whereismybus.utils;
+
+import java.io.File;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.StandardCopyOption;
 import java.sql.Connection;
 import java.sql.DriverManager;
-import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Statement;
 
 public class DatabaseManager {
-    private static final String DB_URL = "jdbc:sqlite:../database/generated/bus_details.db";
-    public static Connection connect() {
-    try {
-        Class.forName("org.sqlite.JDBC"); // Load the SQLite driver
-        Connection conn = DriverManager.getConnection(DB_URL);
-        System.out.println("Connected to database.");
-        return conn;
-    } catch (ClassNotFoundException e) {
-        System.out.println("JDBC Driver not found: " + e.getMessage());
-        return null;
-    } catch (SQLException e) {
-        System.out.println("Connection failed: " + e.getMessage());
-        return null;
+    private static final String RESOURCE_DB_PATH = "database/bus_details.db";
+    private final Connection connection;
+
+    public DatabaseManager() {
+        this.connection = connect();
     }
-  }
-    public static void showAllBuses() {
-        String sql = "SELECT * FROM Bus";
 
-        try (Connection conn = connect()) {
-            if (conn == null) {
-                System.out.println("Database connection not established. Aborting query.");
-                return;
+    public Connection getConnection() {
+        return connection;
+    }
+
+    private Connection connect() {
+        try {
+            Class.forName("org.sqlite.JDBC"); // Load the SQLite driver
+
+            // Load the database file from resources
+            InputStream dbStream = getClass().getClassLoader().getResourceAsStream(RESOURCE_DB_PATH);
+            if (dbStream == null) {
+                throw new IllegalStateException("Database file not found in resources.");
             }
 
-            try (Statement stmt = conn.createStatement(); ResultSet rs = stmt.executeQuery(sql)) {
-                while (rs.next()) {
-                    System.out.println("Bus ID: " + rs.getString("BUS_ID") + ", Name: " + rs.getString("BUS_NAME"));
-                }
-            }
+            // Copy to a temp file
+            File tempDbFile = File.createTempFile("bus_details", ".db");
+            tempDbFile.deleteOnExit(); // Delete when app exits
+            Files.copy(dbStream, tempDbFile.toPath(), StandardCopyOption.REPLACE_EXISTING);
+
+            String dbUrl = "jdbc:sqlite:" + tempDbFile.getAbsolutePath();
+            Connection conn = DriverManager.getConnection(dbUrl);
+            System.out.println("Connected to embedded database.");
+            return conn;
+
+        } catch (ClassNotFoundException e) {
+            System.out.println("JDBC Driver not found: " + e.getMessage());
+        } catch (IOException e) {
+            System.out.println("Failed to load embedded DB file: " + e.getMessage());
         } catch (SQLException e) {
-            System.out.println("Error retrieving buses: " + e.getMessage());
+            System.out.println("Connection failed: " + e.getMessage());
         }
+        return null;
     }
 }
