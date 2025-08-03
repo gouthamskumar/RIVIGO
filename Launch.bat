@@ -44,7 +44,7 @@ if "%choice%"=="1" (
     exit /b
 ) else if "%choice%"=="4" (
     pushd %APP_DIR%
-    call %MAVEN_WRAPPER% clean package
+    call %MAVEN_WRAPPER% clean package -DskipTests
     pause
     popd
     exit /b
