@@ -11,12 +11,15 @@ package com.whereismybus.controller;
 import java.util.List;
 import java.util.Map;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.whereismybus.model.Ticket;
 import com.whereismybus.utils.SeatBookingService;
 
 @RestController
@@ -42,20 +45,27 @@ public class SeatBookingController {
     return seatBookingService.getSeatAvailability(busId, journeyDate, sourceStation, destinationStation);
 }
 
-
     // -------------------------
     // 2. Book a Seat
     // -------------------------
     @PostMapping("/book")
-    public String bookSeat(
-            @RequestParam String busId,
-            @RequestParam String seatNumber,
-            @RequestParam String journeyDate,
-            @RequestParam String userId,
-            @RequestParam String sourceStation,
-            @RequestParam String destinationStation) {
+    public ResponseEntity<?> bookSeat(
+        @RequestParam String busId,
+        @RequestParam String seatNumber,
+        @RequestParam String journeyDate,
+        @RequestParam String userId,
+        @RequestParam String sourceStation,
+        @RequestParam String destinationStation) {
 
-        return seatBookingService.bookSeat(busId, seatNumber, journeyDate, userId, sourceStation, destinationStation);
+    Ticket ticket = seatBookingService.bookSeat(busId, seatNumber, journeyDate, userId, sourceStation, destinationStation);
+
+    if (ticket == null) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body("Seat is already booked or invalid stations.");
     }
+
+    return ResponseEntity.ok(ticket);
+}
+
 }
 

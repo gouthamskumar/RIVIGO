@@ -8,8 +8,6 @@
 
 
 package com.whereismybus.utils;
-
-
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -19,6 +17,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 
 import com.whereismybus.model.SeatBooking;
+import com.whereismybus.model.Ticket;
 
 @Service
 public class SeatBookingService {
@@ -29,14 +28,14 @@ public class SeatBookingService {
         this.jdbcTemplate = jdbcTemplate;
     }
 
-    public String bookSeat(String busId, String seatNumber, String journeyDate,
-                       String userId, String sourceStation, String destinationStation) {
+    public Ticket bookSeat(String busId, String seatNumber, String journeyDate,
+                          String userId, String sourceStation, String destinationStation) {
 
     int newSourceOrder = getStopOrder(busId, sourceStation);
     int newDestOrder = getStopOrder(busId, destinationStation);
 
     if (newSourceOrder == -1 || newDestOrder == -1 || newSourceOrder >= newDestOrder) {
-        return "Invalid source/destination stations.";
+        return null;  // Invalid stations
     }
 
     String sql = "SELECT * FROM seat_booking WHERE BUS_ID = ? AND SEAT_NUMBER = ? AND JOURNEY_DATE = ?";
@@ -58,17 +57,24 @@ public class SeatBookingService {
 
         boolean overlaps = !(newDestOrder <= existingSrc || newSourceOrder >= existingDst);
         if (overlaps) {
-            return "Seat is already booked for an overlapping segment.";
+            return null;  // Overlap detected
         }
     }
 
-    String insertSql = "INSERT INTO seat_booking (BUS_ID, SEAT_NUMBER, JOURNEY_DATE, USER_ID, SOURCE_STATION, DESTINATION_STATION) " +
-                       "VALUES (?, ?, ?, ?, ?, ?)";
+    String bookedTime = java.time.LocalDateTime.now().toString();
 
-    jdbcTemplate.update(insertSql, busId, seatNumber, journeyDate, userId, sourceStation, destinationStation);
+    String insertSql = "INSERT INTO seat_booking (BUS_ID, SEAT_NUMBER, JOURNEY_DATE, USER_ID, SOURCE_STATION, DESTINATION_STATION, BOOKED_TIME) " +
+                       "VALUES (?, ?, ?, ?, ?, ?, ?)";
 
-    return "Seat booked successfully.";
+    jdbcTemplate.update(insertSql, busId, seatNumber, journeyDate, userId, sourceStation, destinationStation, bookedTime);
+
+    // SQLite does not return auto-generated ID directly using JdbcTemplate, so we'll query it
+    String idSql = "SELECT ID FROM seat_booking WHERE BUS_ID = ? AND SEAT_NUMBER = ? AND JOURNEY_DATE = ? AND USER_ID = ? ORDER BY ID DESC LIMIT 1";
+    Long ticketId = jdbcTemplate.queryForObject(idSql, Long.class, busId, seatNumber, journeyDate, userId);
+
+    return new Ticket(ticketId, busId, seatNumber, journeyDate, sourceStation, destinationStation, userId, bookedTime);
 }
+
 
 
     @SuppressWarnings("UseSpecificCatch")
