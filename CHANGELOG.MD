@@ -12,6 +12,17 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [v0.0.5] - 2025-08-03
+
+### Added
+- Made this into a SpringBoot application
+- Exposed API's instead of Logging in the CLI
+### Changed
+- Added REST controllers for redirecting output
+- Functions now output query in json format
+- Made responses frontend Compatible
+### Removed
+- Old pom.xml for mvn setup
 
 ## [v0.0.4] - 2025-08-02
 

@@ -3,176 +3,147 @@
  * Filename      : QueryManager.java
  * Author        : Ananthu Sunil
  * Created By    : 2025-08-02
- * Last Modified : 2025-08-02
- * Description   : Provides query utilities for bus, route, and station data.
+ * Last Modified : 2025-08-03
+ * Description   : Provides query utilities for bus, route and station data
  */
 
 package com.whereismybus.utils;
-
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
-import java.time.format.DateTimeParseException;
-import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.stereotype.Component;
+
+@Component
 public class QueryManager {
-    private final Connection conn;
+    
+    private final JdbcTemplate jdbcTemplate;
+    private final TimeWrapper timeObj;
 
-    Timewrapper timeObj = new Timewrapper();
-
-
-    public QueryManager(DatabaseManager dbManager) {
-        this.conn = dbManager.getConnection();
-        if (this.conn == null) {
-            throw new IllegalStateException("Database connection not established. Aborting query manager initialization.");
-        }
+    public QueryManager(JdbcTemplate jdbcTemplate, TimeWrapper timeObj) {
+        this.jdbcTemplate = jdbcTemplate;
+        this.timeObj = timeObj;
     }
 
-
-    public void showAllBuses() {
-        String sql = "SELECT * FROM Bus";
-        try (Statement stmt = conn.createStatement(); ResultSet rs = stmt.executeQuery(sql)) {
-            System.out.println("Available Buses:");
-            System.out.println("--------------------------------------------------");
-            while (rs.next()) {
-                System.out.printf(" %-22s (%s)  \n\n",
-                        rs.getString("BUS_NAME"), rs.getString("BUS_ID"));
-            }
-        } catch (SQLException e) {
-            System.out.println("Error retrieving buses: " + e.getMessage());
-        }
-    }
+    public List<Map<String, Object>> getAllBuses() {
+    String sql = "SELECT * FROM Bus";
+    return jdbcTemplate.queryForList(sql);
+     }
 
 
-
-    public void showRouteByBusNumber(String busId) {
+    @SuppressWarnings("UseSpecificCatch")
+    public Map<String, Object> getRouteByBusNumber(String busId) {
         String busName;
-
-        try (PreparedStatement nameStmt = conn.prepareStatement(
-                "SELECT BUS_NAME FROM bus WHERE BUS_ID = ?")) {
-            nameStmt.setString(1, busId);
-            ResultSet nameRs = nameStmt.executeQuery();
-
-            if (nameRs.next()) {
-                busName = nameRs.getString("BUS_NAME");
-            } else {
-                System.out.println("No bus found with ID: " + busId);
-                return;
-            }
-        } catch (SQLException e) {
-            System.out.println("Error retrieving bus name: " + e.getMessage());
-            return;
+        try {
+            busName = jdbcTemplate.queryForObject(
+                    "SELECT BUS_NAME FROM bus WHERE BUS_ID = ?",
+                    String.class, busId);
+        } catch (Exception e) {
+            return Map.of("error", "No bus found with ID: " + busId);
         }
 
-        try (PreparedStatement stmt = conn.prepareStatement(
-                "SELECT STATION, ARRIVAL_TIME FROM route WHERE BUS_ID = ? ORDER BY STOP_ORDER")) {
-            stmt.setString(1, busId);
-            ResultSet rs = stmt.executeQuery();
+        String sql = "SELECT STATION, ARRIVAL_TIME FROM route WHERE BUS_ID = ? ORDER BY STOP_ORDER";
+        List<Map<String, Object>> stops = jdbcTemplate.queryForList(sql, busId);
 
-            List<String[]> stops = new ArrayList<>();
-
-            while (rs.next()) {
-                stops.add(new String[] {
-                        rs.getString("STATION").trim(),
-                        rs.getString("ARRIVAL_TIME")
-                });
-            }
-
-            if (stops.isEmpty()) {
-                System.out.println("No route found for Bus ID " + busId);
-                return;
-            }
-
-            System.out.println("\n Route for Bus: " + busName + " (" + busId + ")\n");
-
-            for (int i = 0; i < stops.size(); i++) {
-                String[] stop = stops.get(i);
-                System.out.printf(" %-20s  %s\n", stop[0], stop[1]);
-                if (i < stops.size() - 1) {
-                    System.out.println("   |");
-                }
-            }
-
-        } catch (SQLException e) {
-            System.out.println("Error retrieving route for Bus ID " + busId + ": " + e.getMessage());
+        if (stops.isEmpty()) {
+            return Map.of("error", "No route found for Bus ID: " + busId);
         }
+
+        List<Map<String, Object>> route = stops.stream()
+            .map(row -> {
+                Map<String, Object> stop = new java.util.LinkedHashMap<>();
+                stop.put("station", row.get("STATION").toString().trim());
+                stop.put("arrival_time", row.get("ARRIVAL_TIME").toString());
+                return stop;
+            })
+            .toList();
+
+        Map<String, Object> response = new java.util.LinkedHashMap<>();
+        response.put("bus_name", busName);
+        response.put("bus_id", busId);
+        response.put("route", route);
+
+        return response;
     }
 
+public Map<String, Object> getBusesByStation(String stationName) {
+    String sql = """
+        SELECT b.BUS_ID, b.BUS_NAME, r.ARRIVAL_TIME
+        FROM bus b
+        JOIN route r ON b.BUS_ID = r.BUS_ID
+        WHERE r.STATION = ? COLLATE NOCASE
+        ORDER BY TIME(r.ARRIVAL_TIME)
+    """;
 
+    List<Map<String, Object>> results = jdbcTemplate.queryForList(sql, stationName.trim());
 
-    public void showBusesByStation(String stationName) {
+    if (results.isEmpty()) {
+        return Map.of("error", "No buses found for station: " + stationName);
+    }
+
+    List<Map<String, Object>> arrivals = results.stream()
+        .map(row -> {
+            Map<String, Object> arrival = new java.util.LinkedHashMap<>();
+            arrival.put("bus_name", row.get("BUS_NAME"));
+            arrival.put("bus_id", row.get("BUS_ID"));
+            arrival.put("arrival_time", row.get("ARRIVAL_TIME"));
+            return arrival;
+        })
+        .toList();
+
+    Map<String, Object> response = new java.util.LinkedHashMap<>();
+    response.put("station_name", stationName.trim());
+    response.put("arrivals", arrivals);
+
+    return response;
+}
+
+    @SuppressWarnings("UseSpecificCatch")
+    public Map<String, Object> getBusesBetweenStations(String source, String destination) {
         String sql = """
-            SELECT b.BUS_ID, b.BUS_NAME, r.ARRIVAL_TIME
-            FROM bus b
-            JOIN route r ON b.BUS_ID = r.BUS_ID
-            WHERE r.STATION = ? COLLATE NOCASE
-            ORDER BY TIME(r.ARRIVAL_TIME)
+            SELECT r1.BUS_ID, b.BUS_NAME,
+                r1.ARRIVAL_TIME AS DEPARTURE_TIME,
+                r2.ARRIVAL_TIME AS ARRIVAL_TIME
+            FROM route r1
+            JOIN route r2 ON r1.BUS_ID = r2.BUS_ID
+            JOIN bus b ON r1.BUS_ID = b.BUS_ID
+            WHERE LOWER(r1.STATION) = LOWER(?) AND LOWER(r2.STATION) = LOWER(?) AND r1.STOP_ORDER < r2.STOP_ORDER
+            ORDER BY r1.BUS_ID
         """;
 
-        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setString(1, stationName.trim());
-            ResultSet rs = stmt.executeQuery();
+        try {
+            List<Map<String, Object>> results = jdbcTemplate.queryForList(sql, source, destination);
 
-            boolean found = false;
-            System.out.println("\nArrivals in " + stationName + " station:");
-            System.out.println("--------------------------------------------------");
-            while (rs.next()) {
-                found = true;
-                System.out.printf(" %-22s (%s)   %s\n\n",
-                        rs.getString("BUS_NAME"), rs.getString("BUS_ID"), rs.getString("ARRIVAL_TIME"));
+            if (results.isEmpty()) {
+                return Map.of("error", "No buses found from " + source + " to " + destination);
             }
 
-            if (!found) {
-                System.out.println("No buses found for station: " + stationName);
-            }
-        } catch (SQLException e) {
-            System.out.println("Error retrieving buses for station " + stationName + ": " + e.getMessage());
+            List<Map<String, Object>> buses = results.stream().map(row -> {
+                String departure = row.get("DEPARTURE_TIME").toString();
+                String arrival = row.get("ARRIVAL_TIME").toString();
+
+                Map<String, Object> bus = new java.util.LinkedHashMap<>();
+                bus.put("bus_name", row.get("BUS_NAME"));
+                bus.put("bus_id", row.get("BUS_ID"));
+                bus.put("departure_time", departure);
+                bus.put("arrival_time", arrival);
+                bus.put("duration", timeObj.calculateTimeDifference(departure, arrival));
+                return bus;
+            }).toList();
+
+            Map<String, Object> response = new java.util.LinkedHashMap<>();
+            response.put("source", source);
+            response.put("destination", destination);
+            response.put("buses", buses);
+
+            return response;
+
+        } catch (Exception e) {
+            return Map.of("error", "Error retrieving buses: " + e.getMessage());
         }
     }
 
 
-    public void showBusesBetweenStations(String source, String destination) {
-        String sql = """
-                SELECT r1.BUS_ID, b.BUS_NAME,
-                       r1.ARRIVAL_TIME AS DEPARTURE_TIME,
-                       r2.ARRIVAL_TIME AS ARRIVAL_TIME
-                FROM route r1
-                JOIN route r2 ON r1.BUS_ID = r2.BUS_ID
-                JOIN bus b ON r1.BUS_ID = b.BUS_ID
-                WHERE LOWER(r1.STATION) = LOWER(?) AND LOWER(r2.STATION) = LOWER(?) AND r1.STOP_ORDER < r2.STOP_ORDER
-                ORDER BY r1.BUS_ID
-            """;
-
-        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
-            stmt.setString(1, source);
-            stmt.setString(2, destination);
-            ResultSet rs = stmt.executeQuery();
-
-            boolean found = false;
-            System.out.println("\n Buses from " + source + " to " + destination + ":\n");
-
-            while (rs.next()) {
-                found = true;
-                String busId = rs.getString("BUS_ID");
-                String busName = rs.getString("BUS_NAME");
-                String departure = rs.getString("DEPARTURE_TIME");
-                String arrival = rs.getString("ARRIVAL_TIME");
-
-                String durationStr = timeObj.calculateTimeDifference(departure, arrival);
-                System.out.printf(" %-22s (%s)   %s --- %s --- %s\n\n",
-                        busName, busId, departure, durationStr, arrival);
-            }
-
-            if (!found) {
-                System.out.println(" No buses found from " + source + " to " + destination + ".");
-            }
-        } catch (SQLException | DateTimeParseException e) {
-            System.out.println("Error retrieving buses: " + e.getMessage());
-        }
-    }
 
 
 }
