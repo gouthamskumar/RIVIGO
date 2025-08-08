@@ -11,6 +11,12 @@ All notable changes to this project will be documented in this file.
 - (Add new features and changes here before the next release.)
 
 ---
+## [v0.0.6] - 2025-08-08
+
+### Added
+- Enabled JWT based token authentication
+- Secured SeatBooking API's
+- Enabled Login and Register Feature
 
 ## [v0.0.5] - 2025-08-03
 
