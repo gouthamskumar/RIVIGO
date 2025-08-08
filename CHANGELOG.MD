@@ -11,7 +11,24 @@ All notable changes to this project will be documented in this file.
 - (Add new features and changes here before the next release.)
 
 ---
+## [v0.0.6] - 2025-08-08
 
+### Added
+- Enabled JWT based token authentication
+- Secured SeatBooking API's
+- Enabled Login and Register Feature
+
+## [v0.0.5] - 2025-08-03
+
+### Added
+- Made this into a SpringBoot application
+- Exposed API's instead of Logging in the CLI
+### Changed
+- Added REST controllers for redirecting output
+- Functions now output query in json format
+- Made responses frontend Compatible
+### Removed
+- Old pom.xml for mvn setup
 
 ## [v0.0.4] - 2025-08-02
 

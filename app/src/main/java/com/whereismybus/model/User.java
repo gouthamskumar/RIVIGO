@@ -1,0 +1,32 @@
+/*
+ * Filename      : User.java
+ * Author        : Ananthu Sunil
+ * Created By    : 2025-08-03
+ * Last Modified : 2025-08-03
+ * Description   : Model class representing username and password
+ */
+
+package com.whereismybus.model;
+
+public class User {
+    private String username;
+    private String password;
+
+    public User() {}
+
+    public String getUsername() {
+        return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+}

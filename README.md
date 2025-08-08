@@ -137,6 +137,10 @@ where-is-my-bus/
 ---
 
 ## 🛠️ Usage
+- http://localhost:8080/api/bus/all 
+- http://localhost:8080/api/bus/route/B002
+- http://localhost:8080/api/bus/between?source=Kollam&destination=Kottayam
+- http://localhost:8080/api/bus/station/kottayam
 - Use the Java batch menu (`BuildApp.bat`) for building, running, and testing the app.
 - Run all Java unit tests with `mvnw.cmd test` and integration tests with `mvnw.cmd verify` from the `app` directory.
 +- Use the Java batch menu (`BuildApp.bat`) for building, compiling, running, and testing the app.

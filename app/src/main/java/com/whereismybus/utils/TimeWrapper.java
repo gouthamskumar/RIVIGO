@@ -1,15 +1,18 @@
 
 /*
- * Filename      : Timewrapper.java
+ * Filename      : TimeWrapper.java
  * Author        : Ananthu Sunil
  * Created By    : 2025-08-02
- * Last Modified : 2025-08-02
+ * Last Modified : 2025-08-03
  * Description   : Utility for time conversion and duration calculation.
  */
 
 package com.whereismybus.utils;
 
-public class Timewrapper {
+import org.springframework.stereotype.Component;
+
+@Component
+public class TimeWrapper {
 
 
     public int convertToMinutes(String timeStr) {

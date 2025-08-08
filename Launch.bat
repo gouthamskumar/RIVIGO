@@ -2,7 +2,7 @@
 :: Filename      : BuildApp.bat
 :: Author        : Ananthu Sunil
 :: Created By    : 2025-07-27
-:: Last Modified : 2025-08-02
+:: Last Modified : 2025-08-03
 :: Description   : Batch menu for building, testing, and running the Where Is My Bus application.
 ::
 
@@ -26,7 +26,7 @@ set /p choice=:
 if "%choice%"=="1" (
     python "database/src/GenerateDataBase.py"
     pushd %APP_DIR%
-    call %MAVEN_WRAPPER% clean compile exec:java
+    call %MAVEN_WRAPPER% spring-boot:run
     popd
     pause
     exit /b
@@ -44,7 +44,7 @@ if "%choice%"=="1" (
     exit /b
 ) else if "%choice%"=="4" (
     pushd %APP_DIR%
-    call %MAVEN_WRAPPER% clean package
+    call %MAVEN_WRAPPER% clean package -DskipTests
     pause
     popd
     exit /b
