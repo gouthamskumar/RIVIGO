@@ -22,6 +22,7 @@ Real-time bus tracking and information system for Kerala commuters and transport
 ---
 
 
+
 ## 🗂️ Project Structure
 
 ```
@@ -38,36 +39,75 @@ where-is-my-bus/
 │   │       ├── sqlite3_analyzer.exe  # SQLite analyzer
 │   │       └── sqlite3_rsync.exe     # SQLite rsync tool
 │   ├── generated/
-│   │   └── bus_details.db            # Generated SQLite database
+│   │   └── bus_details.db            # Generated SQLite database (copied to Java resources)
 │   └── src/
 │       ├── bus_details.sql           # SQL schema and data
-│       └── generate_db.py            # Python script to generate DB
+│       └── generate_db.py            # Python script to generate and copy DB
 ├── app/
 │   ├── mvnw, mvnw.cmd                # Maven wrapper scripts
 │   ├── pom.xml                       # Maven project file
 │   ├── target/                       # Maven build output (jar, reports, etc.)
 │   └── src/
 │       ├── main/
+│       │   ├── java/
+│       │   │   └── com/
+│       │   │       └── whereismybus/
+│       │   │           ├── App.java                  # Java main entry point
+│       │   │           └── utils/
+│       │   │               ├── DatabaseManager.java  # Java DB manager
+│       │   │               ├── QueryManager.java     # Java query logic
+│       │   │               ├── Timewrapper.java      # Java time utilities
+│       │   │               └── Bus.java              # Java Bus class
+│       │   └── resources/
+│       │       └── database/
+│       │           └── bus_details.db                # DB copied for Java app
+│       ├── test/
 │       │   └── java/
 │       │       └── com/
 │       │           └── whereismybus/
-│       │               ├── App.java              # Java main entry point
+│       │               ├── AppTest.java             # Unit tests for App
 │       │               └── utils/
-│       │                   ├── DatabaseManager.java # Java DB manager
-│       │                   └── Bus.java              # Java Bus class
-│       ├── test/
-│       │   └── java/                # Unit tests
+│       │                   └── BusTest.java         # Unit tests for Bus
 │       └── integration-test/
-│           └── java/                # Integration tests
+│           └── java/
+│               └── com/
+│                   └── whereismybus/
+│                       └── utils/
+│                           └── AddNumbersIT.java    # Integration test example
 ├── scripts/
 │   ├── GenerateDataBase.bat         # Batch file for DB generation
-│   └── BuildApp.bat                # Batch file to launch the app (menu)
+│   └── BuildApp.bat                 # Batch file to build, test, and run the app (menu)
 ```
 
 ---
 
 ## 🚀 Getting Started
-6. **Build and run the Java application:**
+
+1. **Clone the repository:**
+   ```sh
+   git clone https://gitlab.com/viveksuniloffice-group/where-is-my-bus.git
+   cd where-is-my-bus
+   ```
+
+2. **Set up Python environment:**
+   - Make sure you have Python 3.11 installed
+   - (Optional) Create a virtual environment:
+     ```sh
+     python -m venv venv
+     venv\Scripts\activate  # On Windows
+     ```
+3. **Install Python dependencies:**
+   ```sh
+   pip install -r requirements.txt
+   ```
+4. **Generate the database:**
+   ```sh
+   cd database/src
+   python generate_db.py
+   ```
+   - The database will be created at `database/generated/bus_details.db` and copied to the Java resources directory.
+
+5. **Build, test, and run the Java application:**
    - To build (compile) the Java app:
      ```sh
      cd app
@@ -78,37 +118,6 @@ where-is-my-bus/
      cd app
      mvnw.cmd clean compile exec:java
      ```
-   - Or use the batch menu for all build/run options:
-     ```sh
-     cd scripts
-     BuildApp.bat
-     ```
-
-1. **Clone the repository:**
-   ```sh
-   git clone https://gitlab.com/viveksuniloffice-group/where-is-my-bus.git
-   cd where-is-my-bus
-   ```
-2. **Set up Python environment:**
-   - Make sure you have Python 3.11 installed
-   - (Optional) Create a virtual environment:
-     ```sh
-     python -m venv venv
-     venv\Scripts\activate  # On Windows
-     ```
-3. **Install dependencies:**
-   ```sh
-   pip install -r requirements.txt
-   ```
-4. **Generate the database:**
-   ```sh
-   cd database/src
-   python generate_db.py
-   ```
-
-   The database will be created at `database/generated/bus_details.db`.
-
-5. **Run Java unit and integration tests:**
    - To run all unit tests:
      ```sh
      cd app
@@ -119,7 +128,7 @@ where-is-my-bus/
      cd app
      mvnw.cmd verify
      ```
-   - You can also use the batch menu for test options:
+   - Or use the batch menu for all build, test, and run options:
      ```sh
      cd scripts
      BuildApp.bat
@@ -128,6 +137,10 @@ where-is-my-bus/
 ---
 
 ## 🛠️ Usage
+- http://localhost:8080/api/bus/all 
+- http://localhost:8080/api/bus/route/B002
+- http://localhost:8080/api/bus/between?source=Kollam&destination=Kottayam
+- http://localhost:8080/api/bus/station/kottayam
 - Use the Java batch menu (`BuildApp.bat`) for building, running, and testing the app.
 - Run all Java unit tests with `mvnw.cmd test` and integration tests with `mvnw.cmd verify` from the `app` directory.
 +- Use the Java batch menu (`BuildApp.bat`) for building, compiling, running, and testing the app.

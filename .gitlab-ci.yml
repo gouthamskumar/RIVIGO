@@ -16,7 +16,7 @@ generate_database:
     - pip install -r requirements.txt
   script:
     - rm -f database/generated/bus_details.db
-    - python database/src/generate_db.py
+    - python database/src/GenerateDataBase.py
     - echo "Checking DB..."
     - test -f database/generated/bus_details.db
     - ls -lh database/generated/
