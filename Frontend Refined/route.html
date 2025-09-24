@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RIVI GO - Live Bus Tracker</title>
+  <link rel="stylesheet" href="route.css">
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+        integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body>
+  <img class="image-gradient" src="gradient.png" alt="gradient">
+  <div class="layer-blur"></div>
+  <div class="container">
+    <!-- Header -->
+    <header>
+      <h1 class="logo">RIVI GO</h1>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="#">Spot Your Bus <i class='bx bx-search-alt-2'></i></a>
+        <a href="#">Live Buses <i class='bx bx-bell'></i></a>
+        <a href="#">Bus Between Station <i class="fa-solid fa-retweet"></i></a>
+        <a href="#">Book Tickets <i class="fa-solid fa-ticket"></i></a>
+        <a href="#">Show tickets <i class="fa-solid fa-receipt"></i></a>
+      </nav>
+     <form action="sin.html">
+      <button class="btn-signing">SIGN IN</button>
+      </form>
+    </header>
+
+    <!-- Bus Tracker -->
+    <main>
+      <div class="route-container">
+        <h2>Live Route: Nagercoil → Kottayam</h2>
+        
+        <div class="timeline">
+          <!-- Progress line -->
+          <div class="line"></div>
+          <!-- Bus icon -->
+          <div class="bus-icon"><i class="fa-solid fa-bus"></i></div>
+
+          <!-- Stops -->
+          <div class="stop" data-pos="0%">
+            <div class="dot"></div>
+            <div class="stop-info">
+              <h3>Nagercoil Junction</h3>
+              <p>Departure: 1:00 PM</p>
+            </div>
+          </div>
+
+          <div class="stop" data-pos="25%">
+            <div class="dot"></div>
+            <div class="stop-info">
+              <h3>Eraniel</h3>
+              <p>Arrival: 1:19 PM</p>
+            </div>
+          </div>
+
+          <div class="stop" data-pos="50%">
+            <div class="dot"></div>
+            <div class="stop-info">
+              <h3>Kulitturai</h3>
+              <p>Arrival: 1:37 PM</p>
+            </div>
+          </div>
+
+          <div class="stop" data-pos="75%">
+            <div class="dot"></div>
+            <div class="stop-info">
+              <h3>Parassala</h3>
+              <p>Arrival: 1:49 PM</p>
+            </div>
+          </div>
+
+          <div class="stop" data-pos="100%">
+            <div class="dot"></div>
+            <div class="stop-info">
+              <h3>Thiruvananthapuram</h3>
+              <p>Arrival: 2:02 PM</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Example: simulate bus movement
+    const bus = document.querySelector(".bus-icon");
+    let progress = 0;
+    function moveBus() {
+      progress += 1;
+      if (progress > 100) progress = 0;
+      bus.style.top = progress + "%";
+    }
+    setInterval(moveBus, 500); // moves every 0.5s
+  </script>
+</body>
+</html>
