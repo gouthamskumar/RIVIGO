@@ -53,9 +53,13 @@ function SelectStation() {
             <Link to="/book">Book Tickets</Link>
             <Link to="/show-tickets">Show Tickets</Link>
           </nav>
-          <Link to="/signin">
-            <button className="btn-signing">SIGN IN</button>
-          </Link>
+          {localStorage.getItem("user") ? (
+            <ProfileDropdown />
+          ) : (
+            <Link to ="/LoginPage">
+                      <button className="btn-signing">SIGN IN</button>
+                      </Link>
+          )}
         </header>
 
         {/* Main Content */}

@@ -1,6 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import "../css/b1.css"
+import "../css/b1.css";
+import ProfileCircle from "../components/ProfileCircle";
+import ProfileDropdown from "../components/ProfileDropdown";
 
 
 export default function BookTickets() {
@@ -18,7 +20,13 @@ export default function BookTickets() {
           <Link to="/book" className="active">Book Tickets <i className="fa-solid fa-ticket"></i></Link>
           <Link to="/show">Show Tickets <i className="fa-solid fa-receipt"></i></Link>
         </nav>
-        <button className="btn-signing">SIGN IN</button>
+      {localStorage.getItem("user") ? (
+  <ProfileDropdown />
+) : (
+  <Link to ="/LoginPage">
+            <button className="btn-signing">SIGN IN</button>
+            </Link>
+)}
       </header>
 
       <main>

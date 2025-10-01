@@ -24,9 +24,13 @@ function Home() {
           <Link to="/book">Book Tickets</Link>
           <Link to="#">Show Tickets</Link>
         </nav>
-        <form action="sin.html">
-          <button className="btn-signing">SIGN IN</button>
-        </form>
+         {localStorage.getItem("user") ? (
+           <ProfileDropdown />
+         ) : (
+           <Link to ="/LoginPage">
+                     <button className="btn-signing">SIGN IN</button>
+                     </Link>
+         )}
       </header>
 
       <main>

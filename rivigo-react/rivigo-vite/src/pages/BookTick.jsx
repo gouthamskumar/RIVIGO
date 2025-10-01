@@ -43,9 +43,11 @@ export default function BookTickets() {
           <a href="book">Book Tickets</a>
           <a href="#">Show Tickets</a>
         </nav>
+        <Link to="/LoginPage">
         <form action="sin.html">
           <button className="btn-signing">SIGN IN</button>
         </form>
+        </Link>
       </header>
 
       {/* Booking */}
