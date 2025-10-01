@@ -1,0 +1,41 @@
+.payment-container {
+  max-width: 400px;
+  margin: 5rem auto;
+  background: #1e1e1e;
+  color: #fff;
+  padding: 2rem;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+  text-align: center;
+}
+
+.payment-form label {
+  display: block;
+  margin: 1rem 0 0.5rem 0;
+  font-weight: bold;
+}
+
+.payment-form input,
+.payment-form select {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  border: none;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.btn-pay {
+  background: #43a047;
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-pay:hover {
+  background: #388e3c;
+}
