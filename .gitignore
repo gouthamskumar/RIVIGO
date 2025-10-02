@@ -6,8 +6,11 @@ app/target/
 
 app/src/main/resources/static
 node_modules
-package-lock.json
 package.json
+package-lock.json
+
+!react-app/package.json
+!react-app/package-lock.json
 
 ### STS ###
 .apt_generated

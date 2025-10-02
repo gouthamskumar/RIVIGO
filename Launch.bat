@@ -28,6 +28,7 @@ if "%choice%"=="1" (
     python "database/src/GenerateDataBase.py"
 
     pushd "%REACT_APP_DIR%"
+    call npm install vite --save-dev
     call npm run build
     if %ERRORLEVEL% NEQ 0 (
         echo React build failed. Aborting...
