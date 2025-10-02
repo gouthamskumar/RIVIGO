@@ -11,6 +11,18 @@ All notable changes to this project will be documented in this file.
 - (Add new features and changes here before the next release.)
 
 ---
+## [v0.0.8] - 2025-10-02
+
+### Added
+- Added more pages for show bus info
+- Integrated new changes with the backend
+
+## [v0.0.7] - 2025-08-09
+
+### Added
+- MultiUser ticket Booking
+- Added Passenger fields in ticket booking API
+
 ## [v0.0.6] - 2025-08-08
 
 ### Added

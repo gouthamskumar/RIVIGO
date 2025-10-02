@@ -1,6 +1,7 @@
 # 🚍 Where is my Bus?
 
 Real-time bus tracking and information system for Kerala commuters and transport operators.
+- http://localhost:8080
 
 ---
 
@@ -53,33 +54,46 @@ where-is-my-bus/
 │       │   │   └── com/
 │       │   │       └── whereismybus/
 │       │   │           ├── App.java                  # Java main entry point
+│       │   │           ├── auth/
+│       │   │           │   ├── CustomUserDetailsService.java
+│       │   │           │   ├── JwtAuthenticationFilter.java
+│       │   │           │   └── JwtUtils.java
+│       │   │           ├── controller/
+│       │   │           │   ├── AuthController.java
+│       │   │           │   ├── BusController.java
+│       │   │           │   └── SeatBookingController.java
+│       │   │           ├── model/
+│       │   │           │   ├── Login.java
+│       │   │           │   ├── SeatBooking.java
+│       │   │           │   ├── Ticket.java
+│       │   │           │   └── User.java
+│       │   │           ├── security/
+│       │   │           │   └── SecurityConfiguration.java
 │       │   │           └── utils/
-│       │   │               ├── DatabaseManager.java  # Java DB manager
-│       │   │               ├── QueryManager.java     # Java query logic
-│       │   │               ├── Timewrapper.java      # Java time utilities
-│       │   │               └── Bus.java              # Java Bus class
+│       │   │               ├── DatabaseManager.java
+│       │   │               ├── QueryManager.java
+│       │   │               ├── Timewrapper.java
+│       │   │               └── Bus.java
 │       │   └── resources/
+│       │       ├── application.properties              # Application configuration
 │       │       └── database/
-│       │           └── bus_details.db                # DB copied for Java app
+│       │           └── bus_details.db                  # DB copied for Java app
 │       ├── test/
 │       │   └── java/
 │       │       └── com/
 │       │           └── whereismybus/
-│       │               ├── AppTest.java             # Unit tests for App
+│       │               ├── AppTest.java                # Unit tests for App
 │       │               └── utils/
-│       │                   └── BusTest.java         # Unit tests for Bus
+│       │                   └── BusTest.java            # Unit tests for Bus
 │       └── integration-test/
 │           └── java/
 │               └── com/
 │                   └── whereismybus/
 │                       └── utils/
-│                           └── AddNumbersIT.java    # Integration test example
+│                           └── AddNumbersIT.java       # Integration test example
 ├── scripts/
 │   ├── GenerateDataBase.bat         # Batch file for DB generation
-│   └── BuildApp.bat                 # Batch file to build, test, and run the app (menu)
-```
-
----
+│   └── BuildApp.bat                 # Batch file to build, test, and run the app (menu)..
 
 ## 🚀 Getting Started
 
@@ -136,11 +150,18 @@ where-is-my-bus/
 
 ---
 
+## API DOCUMENTATION
+- http://localhost:8080/swagger-ui/index.html
+
 ## 🛠️ Usage
 - http://localhost:8080/api/bus/all 
 - http://localhost:8080/api/bus/route/B002
 - http://localhost:8080/api/bus/between?source=Kollam&destination=Kottayam
 - http://localhost:8080/api/bus/station/kottayam
+- http://localhost:8080/api/auth/register
+- http://localhost:8080/api/auth/login
+- http://localhost:8080/api/seat/availability  {protected}
+- http://localhost:8080/api/seat/book {protected}
 - Use the Java batch menu (`BuildApp.bat`) for building, running, and testing the app.
 - Run all Java unit tests with `mvnw.cmd test` and integration tests with `mvnw.cmd verify` from the `app` directory.
 +- Use the Java batch menu (`BuildApp.bat`) for building, compiling, running, and testing the app.

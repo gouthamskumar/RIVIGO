@@ -1,41 +1,57 @@
+/*
+ * Filename      : UserManager.java
+ * Author        : Ananthu Sunil
+ * Created By    : 2025-08-08
+ * Last Modified : 2025-08-09
+ * Description   : Utility for updating the .db file with the registered users
+ */
+
 package com.whereismybus.utils;
 
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public class UserManager{
+public class UserManager {
 
     private final JdbcTemplate jdbcTemplate;
 
-    @SuppressWarnings("OverridableMethodCallInConstructor")
+    private final String checkUserExistsSql;
+    private final String checkEmailExistsSql;
+    private final String checkPhoneExistsSql;
+    private final String insertUserSql;
+    private final String getPasswordSql;
+
     public UserManager(JdbcTemplate jdbcTemplate) {
         this.jdbcTemplate = jdbcTemplate;
-        createUserTableIfNotExists();
-    }
 
-    public void createUserTableIfNotExists() {
-        String sql = """
-                CREATE TABLE IF NOT EXISTS users (
-                    id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    username TEXT UNIQUE NOT NULL,
-                    password TEXT NOT NULL
-                );
-                """;
-        jdbcTemplate.execute(sql);
+        this.checkUserExistsSql = "SELECT COUNT(*) FROM users WHERE username = ?";
+        this.checkEmailExistsSql = "SELECT COUNT(*) FROM users WHERE email = ?";
+        this.checkPhoneExistsSql = "SELECT COUNT(*) FROM users WHERE phoneNumber = ?";
+        this.insertUserSql = "INSERT INTO users (username, password, email, phoneNumber) VALUES (?, ?, ?, ?)";
+        this.getPasswordSql = "SELECT password FROM users WHERE username = ?";
+
     }
 
     public boolean userExists(String username) {
-        String sql = "SELECT COUNT(*) FROM users WHERE username = ?";
-        Integer count = jdbcTemplate.queryForObject(sql, Integer.class, username);
+        Integer count = jdbcTemplate.queryForObject(checkUserExistsSql, Integer.class, username);
+        return count != null && count > 0;
+    }
+
+    public boolean emailExists(String email) {
+        Integer count = jdbcTemplate.queryForObject(checkEmailExistsSql, Integer.class, email);
+        return count != null && count > 0;
+    }
+
+    public boolean phoneNumberExists(String phoneNumber) {
+        Integer count = jdbcTemplate.queryForObject(checkPhoneExistsSql, Integer.class, phoneNumber);
         return count != null && count > 0;
     }
 
     @SuppressWarnings("UseSpecificCatch")
-    public boolean registerUser(String username, String passwordHash) {
+    public boolean registerUser(String username, String passwordHash, String email, String phoneNumber) {
         try {
-            String sql = "INSERT INTO users (username, password) VALUES (?, ?)";
-            jdbcTemplate.update(sql, username, passwordHash);
+            jdbcTemplate.update(insertUserSql, username, passwordHash, email, phoneNumber);
             return true;
         } catch (Exception e) {
             return false;
@@ -44,13 +60,10 @@ public class UserManager{
 
     @SuppressWarnings("UseSpecificCatch")
     public String getPasswordHash(String username) {
-    try {
-        String sql = "SELECT password FROM users WHERE username = ?";
-        return jdbcTemplate.queryForObject(sql, String.class, username);
-    } catch (Exception e) {
-        return null;
+        try {
+            return jdbcTemplate.queryForObject(getPasswordSql, String.class, username);
+        } catch (Exception e) {
+            return null;
+        }
     }
 }
-
-}
-

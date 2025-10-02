@@ -32,7 +32,7 @@ public class AuthController {
     private final BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
 
     public AuthController(UserManager userObj, JwtUtils jwtUtils) {
-        this.userObj = userObj;
+        this.userObj  = userObj;
         this.jwtUtils = jwtUtils;
     }
 
@@ -43,8 +43,16 @@ public class AuthController {
             return ResponseEntity.badRequest().body("Username already exists.");
         }
 
+        if (userObj.emailExists(request.getEmail())) {
+            return ResponseEntity.badRequest().body("Email is already registered");
+        }
+
+        if (userObj.phoneNumberExists(request.getPhoneNumber())) {
+            return ResponseEntity.badRequest().body("Phonenumber is already registered");
+        }
+
         String hashedPassword = encoder.encode(request.getPassword());
-        boolean success = userObj.registerUser(request.getUsername(), hashedPassword);
+        boolean success = userObj.registerUser(request.getUsername(), hashedPassword, request.getEmail(),request.getPhoneNumber());
 
         if (success) {
             return ResponseEntity.ok("User registered successfully.");

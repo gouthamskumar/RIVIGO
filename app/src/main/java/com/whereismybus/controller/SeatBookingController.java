@@ -15,11 +15,13 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.whereismybus.model.Ticket;
+import com.whereismybus.model.BookingSummary;
+import com.whereismybus.model.Passenger;
 import com.whereismybus.utils.SeatBookingService;
 
 @RestController
@@ -49,23 +51,26 @@ public class SeatBookingController {
     // 2. Book a Seat
     // -------------------------
     @PostMapping("/book")
-    public ResponseEntity<?> bookSeat(
+    public ResponseEntity<?> bookSeats(
         @RequestParam String busId,
-        @RequestParam String seatNumber,
         @RequestParam String journeyDate,
         @RequestParam String userId,
         @RequestParam String sourceStation,
-        @RequestParam String destinationStation) {
+        @RequestParam String destinationStation,
+        @RequestBody List<Passenger> passengers) {
 
-    Ticket ticket = seatBookingService.bookSeat(busId, seatNumber, journeyDate, userId, sourceStation, destinationStation);
+        BookingSummary summary = seatBookingService.bookSeats(
+            busId, passengers, journeyDate, userId, sourceStation, destinationStation
+        );
 
-    if (ticket == null) {
-        return ResponseEntity.status(HttpStatus.CONFLICT)
-                .body("Seat is already booked or invalid stations.");
+        if (summary == null || summary.getTickets() == null || summary.getTickets().isEmpty()) {
+            return ResponseEntity.status(HttpStatus.CONFLICT)
+                    .body("One or more seats are already booked or stations are invalid.");
+        }
+
+        return ResponseEntity.ok(summary);
     }
 
-    return ResponseEntity.ok(ticket);
-}
 
 }
 

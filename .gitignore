@@ -4,6 +4,11 @@ app/target/
 !**/src/main/**/target/
 !**/src/test/**/target/
 
+app/src/main/resources/static
+node_modules
+package-lock.json
+package.json
+
 ### STS ###
 .apt_generated
 .classpath

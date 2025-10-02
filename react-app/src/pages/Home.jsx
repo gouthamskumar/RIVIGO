@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import "https://unpkg.com/@splinetool/viewer@1.10.61/build/spline-viewer.js";
+import ProfileDropdown from "../components/ProfileDropdown";
 
 
 function Home() {

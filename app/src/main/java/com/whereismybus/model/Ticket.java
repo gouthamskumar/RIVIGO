@@ -9,36 +9,63 @@
 
 package com.whereismybus.model;
 
+import java.util.Random;
+import java.util.UUID;
+
 public class Ticket {
 
-    private final Long ticketId;
-    private final String busId;
+    private final String ticketId;
     private final String seatNumber;
-    private final String journeyDate;
-    private final String sourceStation;
-    private final String destinationStation;
-    private final String userId;
-    private final String bookedTime;
+    private final double fare;
+    private final String passengerName;
+    private final String gender;
+    private final int age;
 
-    public Ticket(Long ticketId, String busId, String seatNumber, String journeyDate,
-                     String sourceStation, String destinationStation, String userId, String bookedTime) {
-        this.ticketId = ticketId;
-        this.busId = busId;
-        this.seatNumber = seatNumber;
-        this.journeyDate = journeyDate;
-        this.sourceStation = sourceStation;
-        this.destinationStation = destinationStation;
-        this.userId = userId;
-        this.bookedTime = bookedTime;
+
+    public static final double RATE_PER_KM = 1.6;
+
+
+    public Ticket(String ticketId,String seatNumber, String passengerName, String gender, int age, double fare) {
+        this.ticketId           = ticketId;
+        this.seatNumber         = seatNumber;
+        this.fare               = fare;
+        this.passengerName      = passengerName;
+        this.gender             = gender;
+        this.age                = age;
     }
 
-    public Long getTicketId() { return ticketId; }
-    public String getBusId() { return busId; }
+    public String getTicketId() { return ticketId; }
     public String getSeatNumber() { return seatNumber; }
-    public String getJourneyDate() { return journeyDate; }
-    public String getSourceStation() { return sourceStation; }
-    public String getDestinationStation() { return destinationStation; }
-    public String getUserId() { return userId; }
-    public String getBookedTime() { return bookedTime; }
+    public double getFare() { return fare; }
+    public String getPassengerName() { return passengerName; }
+    public String getGender() { return gender; }
+    public int getAge() { return age; }
+
+    public static String generateTicketId() {
+        String chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        String digits = "0123456789";
+        Random random = new Random();
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < 3; i++) 
+        {
+            sb.append(chars.charAt(random.nextInt(chars.length())));
+        }
+        for (int i = 0; i < 6; i++) 
+        {
+            sb.append(digits.charAt(random.nextInt(digits.length())));
+        }
+            return sb.toString();
+    }
+
+    public static double calculateFare(int sourceDistance, int destDistance)
+    {
+        return Math.round((destDistance - sourceDistance) * RATE_PER_KM);
+    }
+
+    public static String generateGroupId() 
+    {
+        return UUID.randomUUID().toString();
+    }
+
 }
 
