@@ -94,7 +94,7 @@ function SelectStation() {
                   <option value="B009">Kannur Express</option>
                   <option value="B010">Thampanoor Fast</option>
                   <option value="B011">Kottayam Superfast</option>
-                  <option value="B012">Thrissur Sueprfast</option>
+                  <option value="B012">Varkala Express</option>
                   <option value="B013">Kottarakkara Cityfast</option>
                   <option value="B014">Tvm Express</option>
                   <option value="B015">Varkala SuperSwift</option>

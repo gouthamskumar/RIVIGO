@@ -12,7 +12,6 @@ body {
   line-height: 1.5;
 }
 
-/* gradient + blur effect */
 .image-gradient {
   position: absolute;
   top: 0;
@@ -89,7 +88,6 @@ nav a:hover {
   background-color: white;
 }
 
-/* main content */
 main {
   display: flex;
   flex-direction: column;
@@ -103,10 +101,9 @@ main {
   z-index: 999;
 }
 
-/* pill badge */
 .tag-box {
   display: inline-block;
-  padding: 0.2rem; /* slight padding so gradient shows */
+  padding: 0.2rem;  
   border-radius: 50px;
   background: linear-gradient(to right, #656565, #7f427f, #6600c5, #5300a0, #757575, #656565);
   background-size: 200%;
@@ -145,7 +142,6 @@ main {
   text-shadow: 0 0 10px rgba(128, 128, 128, 0.418);
 }
 
-/* refined paragraph */
 .description {
   font-size: 1.1rem;
   letter-spacing: 0.02em;
@@ -160,7 +156,6 @@ main {
     margin-top: 3rem;
 }
 
-/* optional: button styles you already had */
 .btn-get-started{
     text-decoration: none;
     border: 1px solid #2a2a2a;
@@ -176,7 +171,7 @@ main {
 }
 .btn-signing-main{
     text-decoration: none;
-    background-color: lightgrey;
+    background-color: lightgrey;   
     color:black;
     padding: 0.6rem 2.5rem;
     border-radius: 50px;
@@ -254,7 +249,7 @@ main {
 }
 
 .gap {
-  width: 3rem; /* aisle */
+  width: 3rem;
 }
 
 .seat {
