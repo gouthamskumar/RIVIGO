@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 
 function LiveBus() {
   const [station, setStation] = useState("");
-  const [stationData, setStationData] = useState(null); // stores API response
+  const [stationData, setStationData] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
 

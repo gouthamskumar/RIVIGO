@@ -16,7 +16,7 @@ export default function BookTickets() {
         <nav>
           <Link to="/SpotBus">Spot Your Bus <i className='bx bx-search-alt-2'></i></Link>
           <Link to="/LiveBus">Live Station <i className='bx bx-bell'></i></Link>
-          <Link to="/bbs">Bus Between Station <i className="fa-solid fa-retweet"></i></Link>
+          <Link to="/bus-between-station">Bus Between Station <i className="fa-solid fa-retweet"></i></Link>
           <Link to="/book" className="active">Book Tickets <i className="fa-solid fa-ticket"></i></Link>
           <Link to="/show">Show Tickets <i className="fa-solid fa-receipt"></i></Link>
         </nav>

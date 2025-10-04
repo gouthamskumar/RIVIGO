@@ -1,0 +1,56 @@
+.bus-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding: 14px 18px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #fceabb, #f8b500); /* Yellow-Orange */
+  color: #222;
+  font-family: "Segoe UI", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: all 0.3s ease-in-out;
+}
+
+.bus-card:hover {
+  background: linear-gradient(135deg, #ffecd2, #fcb69f); /* Peachy hover */
+  transform: scale(1.02);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+}
+
+.bus-header {
+  font-weight: bold;
+  font-size: 17px;
+  margin-bottom: 6px;
+  color: #fff;
+  background: linear-gradient(90deg, #ff6a00, #ee0979);
+  padding: 6px 10px;
+  border-radius: 8px;
+  display: inline-block;
+}
+
+.bus-times {
+  font-size: 14px;
+  margin-top: 5px;
+  color: #333;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.departure {
+  font-weight: bold;
+  color: #2e8b57; /* Green */
+}
+.arrival {
+  font-weight: bold;
+  color: #d32f2f; /* Red */
+}
+.duration {
+  font-style: italic;
+  color: #444;
+}

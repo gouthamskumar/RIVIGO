@@ -8,6 +8,7 @@ import Spotbus from "./pages/SpotBus.jsx";
 import LiveBus from "./pages/LiveBus.jsx";
 import Loginpage from "./pages/LoginPage.jsx";
 import RegisterPage from "./pages/RegisterPage.jsx";
+import BusBetweenPage from "./pages/BusbtwStations.jsx";
 
 
 
@@ -23,5 +24,6 @@ export default function App() {
       <Route path="/LiveBus" element={<LiveBus/>}/>
       <Route path="/LoginPage"element={<Loginpage/>}/>
       <Route path="/RegisterPage"element={<RegisterPage/>}/>
+      <Route path="/bus-between-station"element={<BusBetweenPage/>}/>
       </Routes>
     </Router>)}
