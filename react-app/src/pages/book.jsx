@@ -1,10 +1,11 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link,useNavigate } from "react-router-dom";
 import "../css/b1.css";
 import "../css/bus-cards.css";
 import ProfileDropdown from "../components/ProfileDropdown";
 
 export default function BookTickets() {
+  const navigate = useNavigate();
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
   const [date, setDate] = useState("");
@@ -173,7 +174,15 @@ export default function BookTickets() {
                   <div className="yellow-line"></div>
 
                   {busData.buses.map((bus, index) => (
-                    <button key={index} className="bus-card" onClick={() => {}}>
+                    <button key={index} className="bus-card" onClick={() => navigate("/seat-selection", {
+                          state: {
+                            busId: bus.bus_id,
+                            source: from,
+                            destination: to,
+                            date: date,
+                          },
+                        })
+                      }>
                       <div className="bus-header">🚌 {bus.bus_name}</div>
                       <div className="bus-times">
                         <span className="departure">{bus.departure_time}</span>

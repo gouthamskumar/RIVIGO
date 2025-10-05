@@ -1,0 +1,66 @@
+.bus-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.driver-area {
+  margin-bottom: 10px;
+}
+
+.driver {
+  background: #222;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 8px;
+}
+
+.seat-map {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: #fafafa;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.seat-group {
+  display: flex;
+  gap: 10px;
+}
+
+.aisle {
+  width: 30px;
+}
+
+.seat {
+  width: 40px;
+  height: 40px;
+  background: #d6e6ff;
+  border: 1px solid #9bbcff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.seat.selected {
+  background:blue;
+  color: white;
+}
+
+.seat.unavailable {
+  background: brown;
+  color: #666;
+  cursor: not-allowed;
+}

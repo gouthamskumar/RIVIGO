@@ -2,6 +2,7 @@ import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home.jsx";
 import BookTickets from "./pages/book.jsx";
+import SelectSeats from "./pages/SelectSeats.jsx";
 import BookTick from "./pages/BookTick";
 import Payment from "./pages/payment.jsx";
 import Spotbus from "./pages/SpotBus.jsx";
@@ -25,5 +26,6 @@ export default function App() {
       <Route path="/LoginPage"element={<Loginpage/>}/>
       <Route path="/RegisterPage"element={<RegisterPage/>}/>
       <Route path="/bus-between-station"element={<BusBetweenPage/>}/>
+      <Route path="/seat-selection"element={<SelectSeats/>}/>
       </Routes>
     </Router>)}
