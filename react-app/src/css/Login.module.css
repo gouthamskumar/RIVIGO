@@ -1,110 +1,182 @@
-/* Local styles only for Login page */
+
+
+/* CONTAINER */
+/* remove or comment out global rules like body and * */
+
+/* Scoped container for Login page only */
 .container {
-  min-height: 100vh;         
-  width: 100vw;              
-  background: url('/login.jpg') no-repeat center center fixed;
-  background-size: cover;
+  min-height: 100vh;
+  width: 100%;
   display: flex;
-  justify-content: flex-start;
+  justify-content: center;
   align-items: center;
+  background: radial-gradient(circle at top left, #000 0%, #050505 100%);
   overflow: hidden;
-  font-family: "Poppins", sans-serif;
-  padding-left:55px;
+  position: relative;
+  font-family: system-ui, sans-serif;
 }
+
 
 .wrapper {
-  width: 420px;
-  background: transparent;
-  border: 2px solid rgba(255, 255, 255, .2);
+  width: 400px;
+  position: relative;
+  background: rgba(0, 0, 0, 0.6); /* darker glass interior */
+  border-radius: 15px;
+  padding: 50px 40px;
   backdrop-filter: blur(20px);
-  box-shadow: 0 0 10px rgba(0, 0, 0, .2);
-  color: #fff;
-  border-radius: 10px;
-  padding: 30px 40px;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+  transition: all 0.4s ease;
+  overflow: hidden;
 }
 
+/* Subtle gradient border container */
+.wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 15px;
+  padding: 2px; /* border thickness */
+  background: linear-gradient(
+    90deg,
+    #7f42ff,
+    #b388ff,
+    #ffffff,
+    #a855f7,
+    #9333ea,
+    #ffffff,
+    #7f42ff
+  );
+  background-size: 300% 100%;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: animatedBorder 4s linear infinite;
+  pointer-events: none;
+  opacity: 0; /* hidden until hover */
+  transition: opacity 0.3s ease;
+}
+
+/* Show animated gradient border only on hover */
+.wrapper:hover::before {
+  opacity: 1;
+}
+
+@keyframes animatedBorder {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 300% center;
+  }
+}
+
+/* TITLE */
 .title {
   text-align: center;
-  margin-bottom: 20px;
+  margin-bottom: 30px;
+  font-size: 2rem;
+  font-weight: 700;
   color: #fff;
 }
 
+/* INPUTS */
 .inputbox {
   position: relative;
-  width: 100%;
-  height: 50px;
-  margin: 30px 0;
+  margin-bottom: 25px;
 }
 
 .inputbox input {
   width: 100%;
-  height: 100%;
-  background: transparent;
-  border: 2px solid rgba(255, 255, 255, .2);
+  padding: 12px 45px 12px 20px;
   border-radius: 40px;
-  font-size: 16px;
-  color: #000;
-  padding: 20px 45px 20px 20px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
   outline: none;
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  font-size: 16px;
+  transition: border-color 0.3s ease;
 }
 
 .inputbox input::placeholder {
-  color: black;
+  color: #aaa;
+}
+
+.inputbox input:focus {
+  border-color: #a855f7;
 }
 
 .inputbox i {
   position: absolute;
   right: 20px;
-  top: 20px;
-  transform: translate(-50%);
-  font-size: 20px;
-  color: #000;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #aaa;
+  font-size: 18px;
 }
 
+/* REMEMBER + FORGOT */
 .rememberForgot {
   display: flex;
   justify-content: space-between;
-  font-size: 14.5px;
-  margin: -15px 0 15px;
-  color: #000;
+  align-items: center;
+  font-size: 14px;
+  color: #aaa;
+  margin-bottom: 20px;
 }
 
 .rememberForgot a {
-  color: #000;
+  color: #a855f7;
   text-decoration: none;
+  font-weight: 500;
 }
 
 .rememberForgot a:hover {
   text-decoration: underline;
 }
 
+/* BUTTON */
 .btn {
   width: 100%;
-  height: 45px;
-  background: #fff;
-  border-radius: 40px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, .1);
-  cursor: pointer;
-  font-size: 16px;
-  color: #333;
-  font-weight: 600;
+  padding: 12px;
   border: none;
-  outline: none;
-}
-
-.reglink {
-  font-size: 14.5px;
-  text-align: center;
-  margin: 20px 0 15px;
-  color: #000;
-}
-
-.reglink p a {
-  color: #000;
-  text-decoration: none;
+  border-radius: 40px;
+  background: linear-gradient(90deg, #5a00d0, #a855f7);
+  color: #fff;
   font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
 
-.reglink p a:hover {
+.btn:hover {
+  background: linear-gradient(90deg, #a855f7, #ffffff, #7f42ff);
+  background-size: 200% 100%;
+  animation: animatedButton 2s linear infinite;
+}
+
+@keyframes animatedButton {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* REGISTER LINK */
+.reglink {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 14px;
+  color: #aaa;
+}
+
+.reglink a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.reglink a:hover {
   text-decoration: underline;
 }

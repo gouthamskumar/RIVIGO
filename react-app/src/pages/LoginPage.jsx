@@ -27,11 +27,10 @@ export default function Login() {
       const data = await response.json();
       console.log('Login successful:', data);
 
-      // store JWT token
       localStorage.setItem('token', data.token);
-      localStorage.setItem('user', JSON.stringify({ username })); // store username
+      localStorage.setItem('user', JSON.stringify({ username }));
 
-      navigate('/'); // redirect to home
+      navigate('/');
     } catch (error) {
       console.error('Error during login:', error);
       setErrorMessage('Something went wrong. Please try again.');
@@ -76,7 +75,7 @@ export default function Login() {
           <button type="submit" className={styles.btn}>Login</button>
 
           {errorMessage && (
-            <p style={{ color: 'red', textAlign: 'center' }}>{errorMessage}</p>
+            <p className={styles.errorMessage}>{errorMessage}</p>
           )}
 
           <div className={styles.reglink}>
