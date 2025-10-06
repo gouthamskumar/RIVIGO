@@ -6,10 +6,11 @@
 
 body {
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-  background-color: black;
+  background: url('/grid-pattern.png') center center / cover no-repeat fixed, black;
   color: #e7e7e7;
   min-height: 100vh;
   line-height: 1.5;
+  overflow-x: hidden;
 }
 
 /* gradient + blur effect */
@@ -193,7 +194,7 @@ main {
   font-size: 1.2rem;
   font-weight: 600;
   letter-spacing: 0.1em;
-  transform: background-color 0.2s ease;
+  transition: background-color 0.2s ease;
 }
 
 .btn-signing-main:hover {
@@ -207,17 +208,66 @@ main {
   scale: 50%;
 }
 
+/* Container for left + right panels */
+.content-container {
+  display: flex;
+  gap: 20rem;
+  margin-top: 2rem;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  padding: 0 5rem;
+}
+
+/* Left panel: dropdown and button */
+.left-panel {
+  flex: 1;
+  max-width: 400px;
+}
+
+/* "Select Bus" heading with glow effect */
+.left-panel h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  background: linear-gradient(90deg, #b47cff, #ffffff, #b47cff);
+  background-size: 300%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmerText 4s ease-in-out infinite;
+  text-shadow: 0 0 20px rgba(180, 124, 255, 0.4);
+  margin-bottom: 1rem;
+}
+
+@keyframes shimmerText {
+  0% {
+    background-position: 0%;
+  }
+  50% {
+    background-position: 100%;
+  }
+  100% {
+    background-position: 0%;
+  }
+}
+
 /* liquid glass dropdown */
 .dropdown-glass {
   margin-top: 2rem;
   width: 400px;
-  backdrop-filter: blur(10px) saturate(180%);
-  -webkit-backdrop-filter: blur(10px) saturate(180%);
-  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(25px) saturate(180%);
+  -webkit-backdrop-filter: blur(25px) saturate(180%);
+  background: rgba(255, 255, 255, 0.08);
   border-radius: 50px;
-  border: 1px solid rgba(255, 255, 255, 0.125);
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
-  padding: 0.5rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 30px rgba(127, 66, 127, 0.4);
+  padding: 0.7rem 1.2rem;
+  transition: all 0.3s ease;
+}
+
+.dropdown-glass:hover {
+  box-shadow: 0 0 45px rgba(127, 66, 127, 0.6);
+  background: rgba(255, 255, 255, 0.12);
 }
 
 .dropdown-glass select {
@@ -241,40 +291,30 @@ main {
 .btn-search-bus {
   width: 400px;
   margin-top: 1.5rem;
-  background: linear-gradient(135deg, #7f427f, #5300a0);
-  color: white;
-  padding: 0.6rem 2rem;
+  background: linear-gradient(135deg, rgba(127, 66, 127, 0.9), rgba(83, 0, 160, 0.9));
+  backdrop-filter: blur(10px) saturate(150%);
+  -webkit-backdrop-filter: blur(10px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: 50px;
+  color: #fff;
   font-size: 1rem;
-  font-weight: 300;
-  border: none;
+  font-weight: 400;
+  padding: 0.6rem 2rem;
   cursor: pointer;
-  transition: transform 0.1s ease, opacity 0.2s ease;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 25px rgba(127, 66, 127, 0.4);
 }
 
 .btn-search-bus:hover {
-  background-color: gray;
-  transform: scale(1.02);
-  opacity: 0.9;
+  transform: scale(1.03);
+  opacity: 0.95;
+  box-shadow: 0 0 40px rgba(127, 66, 127, 0.7);
 }
 
 @keyframes animationGradientText {
   to {
     background-position: 200%;
   }
-}
-
-/* Container for left + right panels */
-.content-container {
-  display: flex;
-  gap: 20rem;
-  margin-top: 2rem;
-}
-
-/* Left panel: dropdown and button */
-.left-panel {
-  flex: 1;
-  max-width: 300px;
 }
 
 /* Right panel: bus route display */
@@ -298,9 +338,8 @@ main {
   margin-bottom: 0.5rem;
 }
 
-/* ✨ Updated section below */
 .station-name {
-  color: #d1b3ff; /* soft lavender-purple text */
+  color: #d1b3ff;
   font-weight: 700;
   font-size: 1.3rem;
 }
@@ -313,7 +352,6 @@ main {
   margin-bottom: 1rem;
   box-shadow: 0 0 8px rgba(127, 0, 255, 0.6);
 }
-/* ✨ End updated section */
 
 .stops-list {
   display: flex;
