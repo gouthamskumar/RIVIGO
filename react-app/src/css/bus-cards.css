@@ -5,54 +5,92 @@
   padding: 14px 18px;
   margin-bottom: 14px;
   border-radius: 12px;
-  background: linear-gradient(135deg, #fceabb, #f8b500); /* Yellow-Orange */
-  color: #222;
+  background: black; /* Dark background */
+  color: #e7e7e7;
   font-family: "Segoe UI", sans-serif;
   font-size: 15px;
   font-weight: 500;
   text-align: left;
   cursor: pointer;
-  border: none;
-  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  border: 2px solid transparent; /* for gradient border */
+  background-clip: padding-box;
+  position: relative;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
   transition: all 0.3s ease-in-out;
 }
 
-.bus-card:hover {
-  background: linear-gradient(135deg, #ffecd2, #fcb69f); /* Peachy hover */
-  transform: scale(1.02);
-  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+/* Base gradient border */
+.bus-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 12px;
+  padding: 2px;
+  background: linear-gradient(135deg, #7f00ff, #ffffff);
+  background-size: 300% 300%;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  transition: background 0.5s ease;
 }
 
+/* Animate the gradient flow on hover */
+.bus-card:hover::before {
+  animation: gradientFlow 3s linear infinite;
+}
+
+/* Glow + scale on hover */
+.bus-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 0 18px rgba(127, 0, 255, 0.5);
+}
+
+/* Keyframes for moving gradient */
+@keyframes gradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Bus title */
 .bus-header {
   font-weight: bold;
   font-size: 17px;
   margin-bottom: 6px;
-  color: #fff;
-  background: linear-gradient(90deg, #ff6a00, #ee0979);
-  padding: 6px 10px;
-  border-radius: 8px;
-  display: inline-block;
+  color: #d1b3ff;
+  background: none;
 }
 
+/* Time info */
 .bus-times {
   font-size: 14px;
   margin-top: 5px;
-  color: #333;
+  color: #ccc;
   display: flex;
   align-items: center;
   gap: 10px;
 }
+
 .departure {
   font-weight: bold;
-  color: #2e8b57; /* Green */
+  color: #9cff9c; /* soft green */
 }
+
 .arrival {
   font-weight: bold;
-  color: #d32f2f; /* Red */
+  color: #ff9999; /* soft red */
 }
+
 .duration {
   font-style: italic;
-  color: #444;
+  color: #aaa;
 }
-
-
