@@ -1,19 +1,20 @@
 import React, { useState } from 'react';
 import styles from "../css/Login.module.css";
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 
 export default function Login() {
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
   const navigate = useNavigate();
+  const location = useLocation();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setErrorMessage('');
 
     try {
-      const response = await fetch('/api/auth/login', {
+      const response = await fetch('http://localhost:8080/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password }),
@@ -30,7 +31,17 @@ export default function Login() {
       localStorage.setItem('token', data.token);
       localStorage.setItem('user', JSON.stringify({ username }));
 
-      navigate('/');
+      // Check if there's booking data to continue with
+      const bookingData = location.state?.bookingData;
+      if (bookingData) {
+        // Redirect back to booking success with the saved booking data
+        navigate('/booking-success', {
+          state: bookingData
+        });
+      } else {
+        // Normal redirect to home
+        navigate('/');
+      }
     } catch (error) {
       console.error('Error during login:', error);
       setErrorMessage('Something went wrong. Please try again.');
@@ -46,7 +57,7 @@ export default function Login() {
           <div className={styles.inputbox}>
             <input
               type="text"
-              placeholder="Username"
+              placeholder="Username or Email"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
               required

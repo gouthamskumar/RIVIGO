@@ -1,0 +1,67 @@
+.qr-code-container {
+  text-align: center;
+  padding: 20px;
+  background: #1e1e1e;
+  border-radius: 10px;
+  margin: 20px auto;
+  max-width: 400px;
+}
+
+.qr-code-container img {
+  margin: 20px 0;
+  border: 8px solid white;
+  border-radius: 10px;
+}
+
+.payment-status {
+  font-size: 18px;
+  color: #43a047;
+  margin: 15px 0;
+}
+
+.payment-instructions {
+  text-align: left;
+  margin: 20px auto;
+  max-width: 300px;
+}
+
+.payment-instructions p {
+  margin: 10px 0;
+  color: #bbb;
+}
+
+.payment-success-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  background: #1e1e1e;
+}
+
+.success-card {
+  background: #2d2d2d;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.success-icon {
+  font-size: 48px;
+  margin-bottom: 20px;
+}
+
+.btn-home {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: #43a047;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.btn-home:hover {
+  background: #388e3c;
+}

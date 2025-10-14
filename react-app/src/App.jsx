@@ -4,7 +4,8 @@ import Home from "./pages/Home.jsx";
 import BookTickets from "./pages/book.jsx";
 import SelectSeats from "./pages/SelectSeats.jsx";
 import BookTick from "./pages/BookTick";
-import Payment from "./pages/payment.jsx";
+import BookingSuccess from "./pages/BookingSuccess.jsx";
+import ShowTickets from "./pages/ShowTickets.jsx";
 import Spotbus from "./pages/SpotBus.jsx";
 import LiveBus from "./pages/LiveBus.jsx";
 import Loginpage from "./pages/LoginPage.jsx";
@@ -20,7 +21,8 @@ export default function App() {
       <Route path="/" element={<Home />}/>
       <Route path="/BookTick"element={<BookTick/>}/>
       <Route path="/book"element={<BookTickets/>}/>
-      <Route path="/payment" element={<Payment />} />
+      <Route path="/booking-success" element={<BookingSuccess />} />
+      <Route path="/show-tickets" element={<ShowTickets />} />
       <Route path="/SpotBus" element={<Spotbus/>}/>
       <Route path="/LiveBus" element={<LiveBus/>}/>
       <Route path="/LoginPage"element={<Loginpage/>}/>

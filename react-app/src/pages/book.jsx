@@ -25,7 +25,7 @@ export default function BookTickets() {
       setBusData(null);
 
       const response = await fetch(
-        `/api/bus/between?source=${from}&destination=${to}`
+        `http://localhost:8080/api/bus/between?source=${from}&destination=${to}`
       );
       if (!response.ok) throw new Error("Failed to fetch buses");
 
@@ -87,54 +87,134 @@ export default function BookTickets() {
             <h2>Book Your Tickets</h2>
             <form className="booking-form" onSubmit={(e) => e.preventDefault()}>
               <div className="form-group">
-                <label htmlFor="from">From District</label>
+                <label htmlFor="from">From Station</label>
                 <select
                   id="from"
                   value={from}
                   onChange={(e) => setFrom(e.target.value)}
                 >
                   <option value="" disabled>
-                    Select starting district
+                    Select starting station
                   </option>
+                  <option>Adoor</option>
                   <option>Alappuzha</option>
+                  <option>Aluva</option>
+                  <option>Angamaly</option>
+                  <option>Attingal</option>
+                  <option>Bekal</option>
+                  <option>Calicut</option>
+                  <option>Chalakkudi</option>
+                  <option>Changanassery</option>
+                  <option>Chengannur</option>
                   <option>Ernakulam</option>
-                  <option>Idukki</option>
+                  <option>Ernakulam Town</option>
+                  <option>Guruvayoor</option>
                   <option>Kannur</option>
-                  <option>Kasaragod</option>
+                  <option>Karippur</option>
+                  <option>Karipur</option>
+                  <option>Karungappalli</option>
+                  <option>Kasargod</option>
+                  <option>Kattappana</option>
+                  <option>Kayamkulam</option>
+                  <option>Kazhakkuttam</option>
+                  <option>Kochi</option>
+                  <option>Kodungalloor</option>
                   <option>Kollam</option>
+                  <option>Kollam Junction</option>
+                  <option>Kothamangalam</option>
+                  <option>Kottakkal</option>
+                  <option>Kottarakkara</option>
                   <option>Kottayam</option>
-                  <option>Kozhikode</option>
+                  <option>Kottiyam</option>
                   <option>Malappuram</option>
+                  <option>Mancheri</option>
+                  <option>Manjeri</option>
+                  <option>Mavelikkara</option>
+                  <option>Munnar</option>
+                  <option>Muvattupuzha</option>
+                  <option>Nilambur</option>
                   <option>Palakkad</option>
+                  <option>Palakkad Town</option>
+                  <option>Parippally</option>
                   <option>Pathanamthitta</option>
+                  <option>Payyannur</option>
+                  <option>Perinthalmanna</option>
+                  <option>Ponnani</option>
+                  <option>Ranni</option>
+                  <option>Sasthamkotta</option>
+                  <option>Thalassery</option>
+                  <option>Thiruvalla</option>
                   <option>Thiruvananthapuram</option>
+                  <option>Thodupuzha</option>
                   <option>Thrissur</option>
+                  <option>Varkala</option>
+                  <option>Varkala Outer</option>
                   <option>Wayanad</option>
                 </select>
               </div>
               <div className="form-group">
-                <label htmlFor="to">To District</label>
+                <label htmlFor="to">To Station</label>
                 <select
                   id="to"
                   value={to}
                   onChange={(e) => setTo(e.target.value)}
                 >
                   <option value="" disabled>
-                    Select destination district
+                    Select destination station
                   </option>
+                  <option>Adoor</option>
                   <option>Alappuzha</option>
+                  <option>Aluva</option>
+                  <option>Angamaly</option>
+                  <option>Attingal</option>
+                  <option>Bekal</option>
+                  <option>Calicut</option>
+                  <option>Chalakkudi</option>
+                  <option>Changanassery</option>
+                  <option>Chengannur</option>
                   <option>Ernakulam</option>
-                  <option>Idukki</option>
+                  <option>Ernakulam Town</option>
+                  <option>Guruvayoor</option>
                   <option>Kannur</option>
-                  <option>Kasaragod</option>
+                  <option>Karippur</option>
+                  <option>Karipur</option>
+                  <option>Karungappalli</option>
+                  <option>Kasargod</option>
+                  <option>Kattappana</option>
+                  <option>Kayamkulam</option>
+                  <option>Kazhakkuttam</option>
+                  <option>Kochi</option>
+                  <option>Kodungalloor</option>
                   <option>Kollam</option>
+                  <option>Kollam Junction</option>
+                  <option>Kothamangalam</option>
+                  <option>Kottakkal</option>
+                  <option>Kottarakkara</option>
                   <option>Kottayam</option>
-                  <option>Kozhikode</option>
+                  <option>Kottiyam</option>
                   <option>Malappuram</option>
+                  <option>Mancheri</option>
+                  <option>Manjeri</option>
+                  <option>Mavelikkara</option>
+                  <option>Munnar</option>
+                  <option>Muvattupuzha</option>
+                  <option>Nilambur</option>
                   <option>Palakkad</option>
+                  <option>Palakkad Town</option>
+                  <option>Parippally</option>
                   <option>Pathanamthitta</option>
+                  <option>Payyannur</option>
+                  <option>Perinthalmanna</option>
+                  <option>Ponnani</option>
+                  <option>Ranni</option>
+                  <option>Sasthamkotta</option>
+                  <option>Thalassery</option>
+                  <option>Thiruvalla</option>
                   <option>Thiruvananthapuram</option>
+                  <option>Thodupuzha</option>
                   <option>Thrissur</option>
+                  <option>Varkala</option>
+                  <option>Varkala Outer</option>
                   <option>Wayanad</option>
                 </select>
               </div>

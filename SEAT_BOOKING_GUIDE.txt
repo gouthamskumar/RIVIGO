@@ -1,0 +1,366 @@
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                     SEAT BOOKING IMPLEMENTATION GUIDE                       │
+│                          Where Is My Bus System                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+═══════════════════════════════════════════════════════════════════════════════
+ FEATURE 1: Show Tickets Page on Homepage
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ STATUS: Already Available
+
+┌────────────────────────────────────────────────────────────────────┐
+│                        HOMEPAGE NAVIGATION                         │
+├────────────────────────────────────────────────────────────────────┤
+│                                                                    │
+│   RIVI GO                                                          │
+│                                                                    │
+│   [Spot Your Bus] [Live Buses] [Bus Between] [Book Tickets]       │
+│                                                                    │
+│   >>> [Show Tickets] <<<  ← AVAILABLE HERE!                       │
+│                                                    [SIGN IN]       │
+│                                                                    │
+└────────────────────────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+ FEATURE 2: Seat Booking with Visual Feedback
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ STATUS: COMPLETED
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                          SEAT SELECTION SCREEN                              │
+├─────────────────────────────────────────────────────────────────────────────┤
+│                                                                             │
+│   Select Your Seat — Kochi ➝ Kottayam on 15-10-2025                       │
+│   Click on a seat to book                                                  │
+│                                                                             │
+│   LEGEND (NEW!):                                                           │
+│   ┌──────┐ Available  ┌──────┐ Selected  ┌──────┐ Booked                 │
+│   │ BLUE │            │ NAVY │           │  X   │                         │
+│   └──────┘            └──────┘           │ RED  │                         │
+│                                          └──────┘                          │
+│                                                                             │
+│   ┌──────────────────────────────────────────────────────────┐            │
+│   │                    🚌 Driver                             │            │
+│   ├──────────────────────────────────────────────────────────┤            │
+│   │                                                          │            │
+│   │  ┌─────┐ ┌─────┐        ┌─────┐ ┌─────┐                │            │
+│   │  │ S1  │ │ S2  │  AISLE │ S3  │ │  X  │ ← Booked!      │            │
+│   │  │BLUE │ │BLUE │        │BLUE │ │ S4  │                │            │
+│   │  └─────┘ └─────┘        └─────┘ │ RED │                │            │
+│   │                                  └─────┘                │            │
+│   │  ┌─────┐ ┌─────┐        ┌─────┐ ┌─────┐                │            │
+│   │  │  X  │ │ S6  │  AISLE │ S7  │ │ S8  │                │            │
+│   │  │ S5  │ │BLUE │        │NAVY │ │BLUE │ ← Selected     │            │
+│   │  │ RED │ └─────┘        │BLUE │ └─────┘                │            │
+│   │  └─────┘                └─────┘                         │            │
+│   │                                                          │            │
+│   │  ┌─────┐ ┌─────┐        ┌─────┐ ┌─────┐                │            │
+│   │  │ S9  │ │ S10 │  AISLE │  X  │ │ S12 │                │            │
+│   │  │BLUE │ │BLUE │        │ S11 │ │BLUE │                │            │
+│   │  └─────┘ └─────┘        │ RED │ └─────┘                │            │
+│   │                          └─────┘                         │            │
+│   │                       ... more rows ...                  │            │
+│   └──────────────────────────────────────────────────────────┘            │
+│                                                                             │
+│   Selected Seats: S7                                                       │
+│   🎫 1 Seat Selected                                                       │
+│                                                                             │
+│   [Seats: - 1 +]  [Confirm Booking] ← Calls API!                          │
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+ VISUAL CHANGES - BOOKED SEATS
+═══════════════════════════════════════════════════════════════════════════════
+
+BEFORE:                          AFTER:
+┌──────┐                        ┌──────┐
+│ S5   │                        │  \   │
+│      │  Brown background      │   X  │  Red gradient
+│      │  No distinction        │  /   │  White X mark
+└──────┘                        │ S5   │  Faded (opacity 0.7)
+                                │ RED  │  Not-allowed cursor
+                                └──────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+ DATA FLOW DIAGRAM
+═══════════════════════════════════════════════════════════════════════════════
+
+1. LOAD SEAT AVAILABILITY:
+
+   Frontend                    Backend                    Database
+   ────────                    ───────                    ────────
+      │                           │                          │
+      │ GET /api/seat/           │                          │
+      │    availability           │                          │
+      │──────────────────────────>│                          │
+      │                           │                          │
+      │                           │ SELECT * FROM           │
+      │                           │ seat_booking WHERE...   │
+      │                           │─────────────────────────>│
+      │                           │                          │
+      │                           │<─────────────────────────│
+      │                           │ [Existing bookings]      │
+      │                           │                          │
+      │<──────────────────────────│                          │
+      │ [{seatNumber: "S1",       │                          │
+      │   available: true},       │                          │
+      │  {seatNumber: "S5",       │                          │
+      │   available: false}]      │                          │
+      │                           │                          │
+      ▼                           │                          │
+   Display seats                  │                          │
+   (S5 shows RED with X)          │                          │
+
+
+2. BOOK SEATS:
+
+   Frontend                    Backend                    Database
+   ────────                    ───────                    ────────
+      │                           │                          │
+   User clicks                    │                          │
+   "Confirm Booking"              │                          │
+      │                           │                          │
+      │ POST /api/seat/book      │                          │
+      │ {passengers: [           │                          │
+      │   {seatNumber: "S7"}     │                          │
+      │ ]}                        │                          │
+      │──────────────────────────>│                          │
+      │                           │                          │
+      │                           │ Check availability      │
+      │                           │ Check route overlap     │
+      │                           │                          │
+      │                           │ INSERT INTO             │
+      │                           │ seat_booking VALUES...  │
+      │                           │─────────────────────────>│
+      │                           │                          │
+      │                           │<─────────────────────────│
+      │                           │ [Success]                │
+      │                           │                          │
+      │<──────────────────────────│                          │
+      │ {groupId: "ABC123",       │                          │
+      │  tickets: [...]}          │                          │
+      │                           │                          │
+      ▼                           │                          │
+   Navigate to Success            │                          │
+   Save to localStorage           │                          │
+
+
+3. NEXT USER SEES BOOKED SEAT:
+
+   Frontend                    Backend                    Database
+   ────────                    ───────                    ────────
+      │                           │                          │
+      │ GET /api/seat/           │                          │
+      │    availability           │                          │
+      │──────────────────────────>│                          │
+      │                           │                          │
+      │                           │ SELECT * FROM           │
+      │                           │ seat_booking            │
+      │                           │─────────────────────────>│
+      │                           │                          │
+      │                           │<─────────────────────────│
+      │                           │ [S7 is booked]           │
+      │                           │                          │
+      │<──────────────────────────│                          │
+      │ [{seatNumber: "S7",       │                          │
+      │   available: FALSE}]      │                          │
+      │                           │                          │
+      ▼                           │                          │
+   S7 displays as RED             │                          │
+   with X mark - not clickable    │                          │
+
+
+═══════════════════════════════════════════════════════════════════════════════
+ CODE CHANGES SUMMARY
+═══════════════════════════════════════════════════════════════════════════════
+
+📁 FILE: react-app/src/pages/SelectSeats.jsx
+├─ ✅ Added API integration for booking
+├─ ✅ Added bookingInProgress state
+├─ ✅ Added loading indicator on button
+├─ ✅ Added seat legend component
+└─ ✅ Enhanced error handling
+
+📁 FILE: react-app/src/css/seat-selection.css
+├─ ✅ Updated .seat.unavailable styling
+│   ├─ Red gradient background
+│   ├─ White X mark (::before and ::after)
+│   └─ Faded opacity (0.7)
+├─ ✅ Added .seat-legend styles
+├─ ✅ Added .legend-item styles
+└─ ✅ Added .legend-box styles
+
+
+═══════════════════════════════════════════════════════════════════════════════
+ API ENDPOINT USED
+═══════════════════════════════════════════════════════════════════════════════
+
+POST http://localhost:8080/api/seat/book
+
+Query Parameters:
+  • busId: "B001"
+  • journeyDate: "15-10-2025"
+  • userId: "vivek"
+  • sourceStation: "Kochi"
+  • destinationStation: "Kottayam"
+
+Request Body:
+[
+  {
+    "seatNumber": "S7",
+    "passengerName": "Guest Passenger",
+    "gender": "Other",
+    "age": 0
+  }
+]
+
+Response (Success):
+{
+  "groupId": "ABC123XYZ",
+  "busId": "B001",
+  "journeyDate": "15-10-2025",
+  "sourceStation": "Kochi",
+  "destinationStation": "Kottayam",
+  "userId": "vivek",
+  "seatCount": 1,
+  "totalFare": 45.0,
+  "bookedTime": "2025-10-14T10:30:00",
+  "tickets": [
+    {
+      "ticketId": "TKT001",
+      "seatNumber": "S7",
+      "passengerName": "Guest Passenger",
+      "gender": "Other",
+      "age": 0,
+      "fare": 45.0
+    }
+  ]
+}
+
+
+═══════════════════════════════════════════════════════════════════════════════
+ DATABASE IMPACT
+═══════════════════════════════════════════════════════════════════════════════
+
+Table: seat_booking
+
+NEW RECORD INSERTED:
+┌──────────────┬──────────────┬────────┬─────────────┬──────────────┬─────────┐
+│ TICKET_ID    │ BUS_ID       │ SEAT   │ JOURNEY_DATE│ SOURCE       │ DEST    │
+├──────────────┼──────────────┼────────┼─────────────┼──────────────┼─────────┤
+│ TKT001       │ B001         │ S7     │ 15-10-2025  │ Kochi        │ Kottayam│
+│ (generated)  │              │        │             │              │         │
+├──────────────┼──────────────┼────────┼─────────────┼──────────────┼─────────┤
+│ USER_ID      │ BOOKED_TIME  │ FARE   │ PASS_NAME   │ GENDER       │ AGE     │
+├──────────────┼──────────────┼────────┼─────────────┼──────────────┼─────────┤
+│ vivek        │ 2025-10-14   │ 45.0   │ Guest Pass. │ Other        │ 0       │
+└──────────────┴──────────────┴────────┴─────────────┴──────────────┴─────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+ TESTING STEPS
+═══════════════════════════════════════════════════════════════════════════════
+
+1. Start Backend:
+   cd app
+   ./mvnw spring-boot:run
+   → Backend running on http://localhost:8080
+
+2. Start Frontend:
+   cd react-app
+   npm run dev
+   → Frontend running on http://localhost:5173
+
+3. Test Booking Flow:
+   ✓ Navigate to Book Tickets
+   ✓ Search buses: Kochi → Kottayam
+   ✓ Select a bus
+   ✓ View seat selection page
+   ✓ See legend (Available, Selected, Booked)
+   ✓ Click an available seat (turns blue)
+   ✓ Click "Confirm Booking"
+   ✓ Login if prompted
+   ✓ Wait for "Processing..."
+   ✓ Redirected to success page
+   ✓ Booking saved to database
+
+4. Verify Booked Seat:
+   ✓ Go back to same bus/date
+   ✓ Previously selected seat now RED with X
+   ✓ Cannot click booked seat
+   ✓ Other seats still available
+
+5. View Tickets:
+   ✓ Click "Show Tickets" in navigation
+   ✓ See your booking displayed
+   ✓ Booking ID, seats, date visible
+
+
+═══════════════════════════════════════════════════════════════════════════════
+ VISUAL COMPARISON
+═══════════════════════════════════════════════════════════════════════════════
+
+SEAT STATES:
+
+┌────────────────────────────────────────────────────────────────────────────┐
+│                                                                            │
+│   AVAILABLE           SELECTED             BOOKED                          │
+│   ┌──────┐           ┌──────┐            ┌──────┐                         │
+│   │      │           │      │            │  \   │                         │
+│   │  S1  │           │  S5  │            │   X  │                         │
+│   │      │           │      │            │  /   │                         │
+│   │ BLUE │           │ NAVY │            │ RED  │                         │
+│   └──────┘           └──────┘            └──────┘                         │
+│                                                                            │
+│   Light blue         Dark blue           Red gradient                     │
+│   Clickable          Can deselect        Cannot click                     │
+│   Border: #9bbcff    Background: blue    Opacity: 0.7                     │
+│                      Text: white         White X mark                     │
+│                                          Not-allowed cursor                │
+│                                                                            │
+└────────────────────────────────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+ SUCCESS INDICATORS
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ Show Tickets link visible on homepage
+✅ Seats fetch from backend API
+✅ Booked seats display with red color and X mark
+✅ Legend shows all seat states clearly
+✅ Booking calls real backend API
+✅ Data persists in database
+✅ Loading state during booking
+✅ Error handling implemented
+✅ Success page shows booking details
+✅ localStorage saves for Show Tickets page
+✅ Next user sees booked seats as unavailable
+
+
+═══════════════════════════════════════════════════════════════════════════════
+ FUTURE ENHANCEMENTS (Optional)
+═══════════════════════════════════════════════════════════════════════════════
+
+🔮 Suggested Improvements:
+   • Collect actual passenger details (name, age, gender)
+   • Add payment gateway integration
+   • Generate PDF tickets with QR codes
+   • Email booking confirmation
+   • Auto-refresh seat availability every 30 seconds
+   • Add animations for seat selection
+   • Toast notifications instead of alerts
+   • Mobile responsive seat map
+   • Add booking cancellation feature
+   • Show seat price per seat
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                                  END OF GUIDE
+═══════════════════════════════════════════════════════════════════════════════

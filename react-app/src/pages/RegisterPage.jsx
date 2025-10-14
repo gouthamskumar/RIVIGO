@@ -26,7 +26,7 @@ export default function Register() {
     setMessage("");
 
     try {
-      const res = await fetch("/api/auth/register", {
+      const res = await fetch("http://localhost:8080/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData)
@@ -42,7 +42,7 @@ export default function Register() {
       }
     } catch (error) {
       console.error(error);
-      setMessage("Registration failed. Please try again later.");
+      setMessage("❌ Registration failed. Please try again later.");
     }
   };
 

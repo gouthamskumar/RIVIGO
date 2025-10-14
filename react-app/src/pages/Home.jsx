@@ -21,9 +21,9 @@ function Home() {
         <nav>
           <Link to="/SpotBus">Spot Your Bus</Link>
           <Link to="/LiveBus">Live Buses</Link>
-          <Link to="#">Bus Between Station</Link>
+          <Link to="/bus-between-station">Bus Between Station</Link>
           <Link to="/book">Book Tickets</Link>
-          <Link to="#">Show Tickets</Link>
+          <Link to="/show-tickets">Show Tickets</Link>
         </nav>
          {localStorage.getItem("user") ? (
            <ProfileDropdown />

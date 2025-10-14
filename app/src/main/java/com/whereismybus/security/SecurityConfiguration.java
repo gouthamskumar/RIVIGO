@@ -1,6 +1,6 @@
 /*
  * Filename      : SecurityConfiguration.java
- * Author        : Ananthu Sunil
+ * Author        : Vivek Sunil
  * Created By    : 2025-08-03
  * Last Modified : 2025-08-03
  * Description   : File used to enable,disable,and filter web security

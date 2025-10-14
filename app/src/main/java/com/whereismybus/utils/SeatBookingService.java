@@ -1,6 +1,6 @@
 /*
  * Filename      : SeatBookingService.java
- * Author        : Ananthu Sunil
+ * Author        : Vivek Sunil
  * Created By    : 2025-08-03
  * Last Modified : 2025-08-03
  * Description   : Provides seat booking utilities and availability info

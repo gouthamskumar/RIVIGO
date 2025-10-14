@@ -1,6 +1,6 @@
 """
 Filename      : GenerateDataBase.py
-Author        : Ananthu Sunil
+Author        : vivek sunil
 Created By    : 2025-07-27
 Last Modified : 2025-08-02
 Description   : Generates the SQLite bus_details.db from SQL schema and copies it to the Java resources directory.

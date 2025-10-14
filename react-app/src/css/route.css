@@ -193,6 +193,8 @@ main {
     top: 0;
     right: -35%;
     scale: 50%;
+    pointer-events: none;
+    z-index: -1;
 }
 /* reuse the same gradient animation from tag-box */
 @keyframes animationGradientText {

@@ -24,7 +24,7 @@ function BusBetweenStations() {
 
       console.log("Fetching buses between:", source, "and", destination);
 
-      const response = await fetch(`/api/bus/between?source=${source}&destination=${destination}`);
+      const response = await fetch(`http://localhost:8080/api/bus/between?source=${source}&destination=${destination}`);
       if (!response.ok) throw new Error("Failed to fetch buses between stations");
 
       const data = await response.json();

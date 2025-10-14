@@ -1,6 +1,6 @@
 /*
  * Filename      : SeatBookingController.java
- * Author        : Ananthu Sunil
+ * Author        : Vivek Sunil
  * Created By    : 2025-08-03
  * Last Modified : 2025-08-03
  * Description   : Exposes REST APIs to retrieve Seat Availability and Execute Seat Booking

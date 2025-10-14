@@ -1,6 +1,6 @@
 /*
  * Filename      : UserManager.java
- * Author        : Ananthu Sunil
+ * Author        : Vivek Sunil
  * Created By    : 2025-08-08
  * Last Modified : 2025-08-09
  * Description   : Utility for updating the .db file with the registered users
@@ -62,6 +62,28 @@ public class UserManager {
     public String getPasswordHash(String username) {
         try {
             return jdbcTemplate.queryForObject(getPasswordSql, String.class, username);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    // Get password hash by email
+    @SuppressWarnings("UseSpecificCatch")
+    public String getPasswordHashByEmail(String email) {
+        try {
+            String sql = "SELECT password FROM users WHERE email = ?";
+            return jdbcTemplate.queryForObject(sql, String.class, email);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    // Get username by email
+    @SuppressWarnings("UseSpecificCatch")
+    public String getUsernameByEmail(String email) {
+        try {
+            String sql = "SELECT username FROM users WHERE email = ?";
+            return jdbcTemplate.queryForObject(sql, String.class, email);
         } catch (Exception e) {
             return null;
         }

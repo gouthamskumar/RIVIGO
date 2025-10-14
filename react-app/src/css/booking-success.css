@@ -1,0 +1,318 @@
+.booking-success-container {
+  min-height: 100vh;
+  background: #000000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem;
+  color: white;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  position: relative;
+}
+
+.booking-success-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('../../../public/gradient.png') no-repeat center center;
+  background-size: cover;
+  opacity: 0.1;
+  z-index: 0;
+}
+
+.booking-success-container > * {
+  position: relative;
+  z-index: 1;
+}
+
+.booking-success-container header {
+  width: 100%;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.booking-success-container header h1 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.success-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 2.5rem;
+  width: 90%;
+  max-width: 600px;
+  text-align: center;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.success-icon {
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, #2d3748, #1a202c);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  margin: 0 auto 1.5rem;
+  color: white;
+  box-shadow: 0 8px 30px rgba(147, 51, 234, 0.6);
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 8px 30px rgba(147, 51, 234, 0.6);
+  }
+  50% {
+    box-shadow: 0 8px 40px rgba(255, 255, 255, 0.8);
+  }
+  100% {
+    box-shadow: 0 8px 30px rgba(147, 51, 234, 0.6);
+  }
+}
+
+.success-card h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  color: #e5e7eb;
+  text-shadow: 0 0 20px rgba(147, 51, 234, 0.8);
+  animation: textGlow 3s ease-in-out infinite;
+}
+
+@keyframes textGlow {
+  0% {
+    text-shadow: 0 0 20px rgba(147, 51, 234, 0.8), 0 0 30px rgba(147, 51, 234, 0.6);
+  }
+  50% {
+    text-shadow: 0 0 30px rgba(255, 255, 255, 0.9), 0 0 40px rgba(255, 255, 255, 0.7);
+  }
+  100% {
+    text-shadow: 0 0 20px rgba(147, 51, 234, 0.8), 0 0 30px rgba(147, 51, 234, 0.6);
+  }
+}
+
+.ticket-details {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin: 2rem 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ticket-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.ticket-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #d1d5db;
+  text-shadow: 0 0 15px rgba(147, 51, 234, 0.5);
+  animation: subtleGlow 4s ease-in-out infinite;
+}
+
+@keyframes subtleGlow {
+  0% {
+    text-shadow: 0 0 15px rgba(147, 51, 234, 0.5);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+  }
+  100% {
+    text-shadow: 0 0 15px rgba(147, 51, 234, 0.5);
+  }
+}
+
+.booking-id {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.passenger-details {
+  text-align: left;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.detail-item:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.label {
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 500;
+}
+
+.value {
+  color: white;
+  font-weight: 600;
+}
+
+.value.success {
+  color: #d1d5db;
+}
+
+.success-message {
+  margin: 1.5rem 0;
+}
+
+.success-message p {
+  margin: 0;
+  color: #e5e7eb;
+  font-size: 1.1rem;
+  animation: subtleTextGlow 4s ease-in-out infinite;
+}
+
+@keyframes subtleTextGlow {
+  0% {
+    text-shadow: 0 0 10px rgba(147, 51, 234, 0.3);
+  }
+  50% {
+    text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+  }
+  100% {
+    text-shadow: 0 0 10px rgba(147, 51, 234, 0.3);
+  }
+}
+
+.sub-message {
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.btn-download, .btn-home {
+  padding: 12px 24px;
+  border-radius: 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  font-weight: 500;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-download {
+  background: linear-gradient(135deg, #374151, #1f2937);
+  color: white;
+  box-shadow: 0 4px 20px rgba(147, 51, 234, 0.4);
+  animation: buttonGlow 3s ease-in-out infinite;
+  transition: all 0.3s ease;
+}
+
+@keyframes buttonGlow {
+  0% {
+    box-shadow: 0 4px 20px rgba(147, 51, 234, 0.4), 0 0 20px rgba(147, 51, 234, 0.2);
+  }
+  50% {
+    box-shadow: 0 4px 30px rgba(255, 255, 255, 0.5), 0 0 30px rgba(255, 255, 255, 0.3);
+  }
+  100% {
+    box-shadow: 0 4px 20px rgba(147, 51, 234, 0.4), 0 0 20px rgba(147, 51, 234, 0.2);
+  }
+}
+
+.btn-download::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.5s;
+}
+
+.btn-download:hover::before {
+  left: 100%;
+}
+
+.btn-home {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  color: white;
+  border: 1px solid rgba(147, 51, 234, 0.3);
+  transition: all 0.3s ease;
+}
+
+.btn-download:hover, .btn-home:hover {
+  transform: translateY(-2px);
+}
+
+.btn-download:hover {
+  box-shadow: 0 6px 35px rgba(147, 51, 234, 0.7), 0 0 40px rgba(255, 255, 255, 0.5);
+  background: linear-gradient(135deg, #4b5563, #374151);
+}
+
+.btn-home:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 4px 25px rgba(147, 51, 234, 0.3);
+}
+
+@media (max-width: 768px) {
+  .success-card {
+    width: 95%;
+    padding: 1.5rem;
+  }
+
+  .success-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 30px;
+  }
+
+  .success-card h2 {
+    font-size: 1.5rem;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .btn-download, .btn-home {
+    width: 100%;
+  }
+
+  .ticket-details {
+    padding: 1rem;
+  }
+
+  .detail-item {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
+  }
+}

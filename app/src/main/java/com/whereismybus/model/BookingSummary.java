@@ -1,6 +1,6 @@
 /*
  * Filename      : BookingSummary.java
- * Author        : Ananthu Sunil
+ * Author        : Vivek Sunil
  * Created By    : 2025-08-08
  * Last Modified : 2025-08-08
  * Description   : Model class for BookingSummary Response

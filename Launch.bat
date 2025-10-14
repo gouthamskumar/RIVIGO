@@ -1,87 +1,88 @@
-::
-:: Filename      : Launch.bat
-:: Author        : vivek s
-:: Created By    : 2025-07-27
-:: Last Modified : 2025-08-10
-:: Description   : Batch menu for building, testing, and running the Where Is My Bus application.
-::
-
 @echo off
 setlocal enabledelayedexpansion
+title Where Is My Bus Launcher
 
-set MAVEN_WRAPPER=mvnw.cmd
-set APP_DIR=app
-set REACT_APP_DIR=react-app
+:menu
+cls
+echo ==================================================
+echo          WHERE IS MY BUS - LAUNCHER
+echo ==================================================
+echo.
+echo [1] Start Both Servers
+echo [2] Start Backend Only
+echo [3] Start Frontend Only
+echo [4] Exit
+echo.
+echo ==================================================
+set /p choice="Enter your choice (1-4): "
 
-echo ========================================
-echo        Where Is My Bus - Build Menu
-echo ========================================
-echo            1. LAUNCH FULL APP
-echo            2. LAUNCH FRONTEND ONLY
-echo            3. LAUNCH BACKEND ONLY
-echo            4. PACKAGE FULL APP
-echo            0. Exit
-echo ========================================
-set /p choice=: 
+if "%choice%"=="1" goto both
+if "%choice%"=="2" goto backend
+if "%choice%"=="3" goto frontend
+if "%choice%"=="4" goto end
 
-if "%choice%"=="1" (
-    python "database/src/GenerateDataBase.py"
+echo Invalid choice!
+timeout /t 2 >nul
+goto menu
 
-    pushd "%REACT_APP_DIR%"
-    call npm install vite --save-dev
-    call npm run build
-    if %ERRORLEVEL% NEQ 0 (
-        echo React build failed. Aborting...
-        popd
-        pause
-        exit /b
-    )
-    popd
+:both
+cls
+echo.
+echo Starting both servers...
+echo.
 
-    if exist "%REACT_APP_DIR%\dist" (
-        echo React build successful. Copying files...
-        rmdir /s /q "%APP_DIR%\src\main\resources\static"
-        mkdir "%APP_DIR%\src\main\resources\static"
-        xcopy /E /I /Y "%REACT_APP_DIR%\dist\*" "%APP_DIR%\src\main\resources\static\"
-    ) else (
-        echo ERROR: Build folder "%REACT_APP_DIR%\dist" not found.
-        pause
-        exit /b
-    )
+echo [Step 1/3] Generating database...
+cd database\src
+python GenerateDataBase.py >nul 2>&1
+cd ..\..
+echo Database ready!
+echo.
 
-    pushd "%APP_DIR%"
-    call %MAVEN_WRAPPER% spring-boot:run
-    popd
+echo [Step 2/3] Starting Backend...
+start "Backend" cmd /k "cd /d C:\Users\gouth\OneDrive\Desktop\Git\where-is-my-bus\app && mvnw.cmd spring-boot:run"
+timeout /t 2 >nul
+echo Backend starting at http://localhost:8080
+echo.
 
-    pause
-    exit /b
-)
+echo [Step 3/3] Starting Frontend...
+start "Frontend" cmd /k "cd /d C:\Users\gouth\OneDrive\Desktop\Git\where-is-my-bus\react-app && npm run dev"
+echo Frontend starting at http://localhost:5173
+echo.
+echo ==================================================
+echo SUCCESS! Both servers started.
+echo ==================================================
+echo.
+echo Press any key to return to menu...
+pause >nul
+goto menu
 
- else if "%choice%"=="2" (
-    pushd %REACT_APP_DIR%
-    call npm run dev
-    popd
-    pause
-    exit /b
-) 
-if "%choice%"=="3" (
-    python "database/src/GenerateDataBase.py"
-    pushd %APP_DIR%
-    call %MAVEN_WRAPPER% spring-boot:run
-    popd
-    pause
-    exit /b
+:backend
+cls
+echo.
+echo Starting Backend...
+cd database\src
+python GenerateDataBase.py >nul 2>&1
+cd ..\..
+start "Backend" cmd /k "cd /d C:\Users\gouth\OneDrive\Desktop\Git\where-is-my-bus\app && mvnw.cmd spring-boot:run"
+echo.
+echo Backend starting at http://localhost:8080
+echo.
+pause
+goto menu
 
-) else if "%choice%"=="4" (
-    pushd %APP_DIR%
-    call %MAVEN_WRAPPER% clean package -DskipTests
-    pause
-    popd
-    exit /b
-)  else if "%choice%"=="0" (
-    echo Exiting...
-    exit /b
-) else (
-    echo Invalid choice. Exiting.
-    exit /b
-)
+:frontend
+cls
+echo.
+echo Starting Frontend...
+start "Frontend" cmd /k "cd /d C:\Users\gouth\OneDrive\Desktop\Git\where-is-my-bus\react-app && npm run dev"
+echo.
+echo Frontend starting at http://localhost:5173
+echo.
+pause
+goto menu
+
+:end
+echo.
+echo Goodbye!
+timeout /t 1 >nul
+exit

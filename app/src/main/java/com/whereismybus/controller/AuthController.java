@@ -1,7 +1,7 @@
 
 /*
  * Filename      : AuthController.java
- * Author        : Ananthu Sunil
+ * Author        : Vivek Sunil
  * Created By    : 2025-08-08
  * Last Modified : 2025-08-08
  * Description   : Exposes REST APIs for user authentication including login and registration
@@ -64,10 +64,24 @@ public class AuthController {
     // -------- LOGIN USER --------
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody Request request) {
-        String storedHash = userObj.getPasswordHash(request.getUsername());
+        String identifier = request.getUsername(); // Can be username or email
+        String storedHash = null;
+        String actualUsername = identifier;
+
+        // First try to get password by username
+        storedHash = userObj.getPasswordHash(identifier);
+
+        // If not found, check if it's an email
+        if (storedHash == null && identifier.contains("@")) {
+            storedHash = userObj.getPasswordHashByEmail(identifier);
+            // Get the actual username for token generation
+            if (storedHash != null) {
+                actualUsername = userObj.getUsernameByEmail(identifier);
+            }
+        }
 
         if (storedHash != null && encoder.matches(request.getPassword(), storedHash)) {
-            String token = jwtUtils.generateToken(request.getUsername());
+            String token = jwtUtils.generateToken(actualUsername);
 
             Response loginResponse = new Response();
             loginResponse.setToken(token);

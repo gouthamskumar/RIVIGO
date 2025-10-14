@@ -1,6 +1,6 @@
 /*
  * Filename      : User.java
- * Author        : Ananthu Sunil
+ * Author        : Vivek Sunil
  * Created By    : 2025-08-03
  * Last Modified : 2025-08-03
  * Description   : Model class representing username and password
