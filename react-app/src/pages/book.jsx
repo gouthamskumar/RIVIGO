@@ -62,7 +62,7 @@ export default function BookTickets() {
           <Link to="/book" className="active">
             Book Tickets <i className="fa-solid fa-ticket"></i>
           </Link>
-          <Link to="/show">
+          <Link to="/show-tickets">
             Show Tickets <i className="fa-solid fa-receipt"></i>
           </Link>
         </nav>
