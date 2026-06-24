@@ -1,9 +1,11 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
+
 import styles from "../css/Login.module.css"; // new CSS module file
 
 export default function Register() {
   const navigate = useNavigate();
+  const location = useLocation();
 
   const [formData, setFormData] = useState({
     username: "",
@@ -35,7 +37,7 @@ export default function Register() {
       if (res.ok) {
         const text = await res.text();
         setMessage("✅ " + text);
-        setTimeout(() => navigate("/LoginPage"), 1500);
+        setTimeout(() => navigate("/LoginPage", { state: location.state }), 1500);
       } else {
         const errorText = await res.text();
         setMessage("❌ " + errorText);
@@ -119,7 +121,7 @@ export default function Register() {
 
           <div className={styles.reglink}>
             <p>
-              Already have an account? <Link to="/LoginPage">Login</Link>
+              Already have an account? <Link to="/LoginPage" state={location.state}>Login</Link>
             </p>
           </div>
         </form>

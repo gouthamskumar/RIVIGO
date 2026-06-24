@@ -32,10 +32,11 @@ export default function Login() {
       localStorage.setItem('user', JSON.stringify({ username }));
 
       // Check if there's booking data to continue with
+      const returnPath = location.state?.from;
       const bookingData = location.state?.bookingData;
-      if (bookingData) {
-        // Redirect back to booking success with the saved booking data
-        navigate('/booking-success', {
+      if (bookingData && returnPath) {
+        // Redirect back to seat selection so the booking can be re-attempted with auth
+        navigate(returnPath, {
           state: bookingData
         });
       } else {
@@ -91,7 +92,7 @@ export default function Login() {
 
           <div className={styles.reglink}>
             <p>
-              Don't have an account? <Link to="/RegisterPage">Register</Link>
+              Don't have an account? <Link to="/RegisterPage" state={location.state}>Register</Link>
             </p>
           </div>
         </form>

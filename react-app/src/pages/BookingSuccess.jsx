@@ -6,12 +6,19 @@ export default function BookingSuccess() {
   const location = useLocation();
   const navigate = useNavigate();
   const booking = location.state || {};
-  const bookingId = "RIVI-" + Math.random().toString(36).substr(2, 9).toUpperCase();
   const currentDate = new Date().toLocaleDateString('en-GB');
   
   // Handle both single seat (old) and multiple seats (new)
   const seatNumbers = booking.seatNumbers || (booking.seatNumber ? [booking.seatNumber] : []);
   const seatCount = booking.seatCount || seatNumbers.length;
+
+  // Use backend groupId if available, otherwise generate a stable client-side ID
+  const bookingIdRef = React.useRef(
+    booking.bookingDetails?.groupId 
+      ? "RIVI-" + booking.bookingDetails.groupId
+      : "RIVI-" + Math.random().toString(36).substr(2, 9).toUpperCase()
+  );
+  const bookingId = bookingIdRef.current;
 
   // Save ticket to localStorage when component mounts
   React.useEffect(() => {
@@ -30,14 +37,15 @@ export default function BookingSuccess() {
       // Get existing tickets from localStorage
       const existingTickets = localStorage.getItem("bookedTickets");
       const tickets = existingTickets ? JSON.parse(existingTickets) : [];
-      
-      // Add new ticket
-      tickets.push(ticketData);
-      
-      // Save back to localStorage
-      localStorage.setItem("bookedTickets", JSON.stringify(tickets));
+
+      // Only save if this bookingId doesn't already exist (prevents React StrictMode double-save)
+      const alreadyExists = tickets.some(t => t.bookingId === bookingId);
+      if (!alreadyExists) {
+        tickets.push(ticketData);
+        localStorage.setItem("bookedTickets", JSON.stringify(tickets));
+      }
     }
-  }, []);
+  }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleBackToHome = () => {
     navigate("/");

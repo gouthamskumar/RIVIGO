@@ -8,10 +8,22 @@ export default function ShowTickets() {
   const navigate = useNavigate();
 
   useEffect(() => {
-    // Load tickets from localStorage
+    // Load tickets from localStorage and deduplicate by bookingId
     const savedTickets = localStorage.getItem("bookedTickets");
     if (savedTickets) {
-      setTickets(JSON.parse(savedTickets));
+      const all = JSON.parse(savedTickets);
+      // Remove duplicates: keep only the first occurrence of each bookingId
+      const seen = new Set();
+      const unique = all.filter(t => {
+        if (seen.has(t.bookingId)) return false;
+        seen.add(t.bookingId);
+        return true;
+      });
+      // If we removed duplicates, clean up localStorage too
+      if (unique.length !== all.length) {
+        localStorage.setItem("bookedTickets", JSON.stringify(unique));
+      }
+      setTickets(unique);
     }
   }, []);
 

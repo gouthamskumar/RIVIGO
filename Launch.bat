@@ -39,13 +39,13 @@ echo Database ready!
 echo.
 
 echo [Step 2/3] Starting Backend...
-start "Backend" cmd /k "cd /d C:\Users\gouth\OneDrive\Desktop\Git\where-is-my-bus\app && mvnw.cmd spring-boot:run"
+start "Backend" cmd /k "cd /d "%~dp0app" && mvnw.cmd spring-boot:run"
 timeout /t 2 >nul
 echo Backend starting at http://localhost:8080
 echo.
 
 echo [Step 3/3] Starting Frontend...
-start "Frontend" cmd /k "cd /d C:\Users\gouth\OneDrive\Desktop\Git\where-is-my-bus\react-app && npm run dev"
+start "Frontend" cmd /k "cd /d "%~dp0react-app" && npm run dev"
 echo Frontend starting at http://localhost:5173
 echo.
 echo ==================================================
@@ -63,7 +63,7 @@ echo Starting Backend...
 cd database\src
 python GenerateDataBase.py >nul 2>&1
 cd ..\..
-start "Backend" cmd /k "cd /d C:\Users\gouth\OneDrive\Desktop\Git\where-is-my-bus\app && mvnw.cmd spring-boot:run"
+start "Backend" cmd /k "cd /d "%~dp0app" && mvnw.cmd spring-boot:run"
 echo.
 echo Backend starting at http://localhost:8080
 echo.
@@ -74,7 +74,7 @@ goto menu
 cls
 echo.
 echo Starting Frontend...
-start "Frontend" cmd /k "cd /d C:\Users\gouth\OneDrive\Desktop\Git\where-is-my-bus\react-app && npm run dev"
+start "Frontend" cmd /k "cd /d "%~dp0react-app" && npm run dev"
 echo.
 echo Frontend starting at http://localhost:5173
 echo.

@@ -1,5 +1,7 @@
 import React, { useState } from "react";
+import { Link } from "react-router-dom";
 import "../css/bt.css";
+
 
 
 export default function BookTickets() {
@@ -37,16 +39,14 @@ export default function BookTickets() {
       <header>
         <h1 className="logo">RIVI GO</h1>
         <nav>
-          <a href="SpotBus">Spot your bus</a>
-          <a href="LiveBus">Live Buses</a>
-          <a href="#">Bus Between Station</a>
-          <a href="book">Book Tickets</a>
-          <a href="#">Show Tickets</a>
+          <Link to="/SpotBus">Spot your bus</Link>
+          <Link to="/LiveBus">Live Buses</Link>
+          <Link to="/bus-between-station">Bus Between Station</Link>
+          <Link to="/book">Book Tickets</Link>
+          <Link to="/show-tickets">Show Tickets</Link>
         </nav>
         <Link to="/LoginPage">
-        <form action="sin.html">
           <button className="btn-signing">SIGN IN</button>
-        </form>
         </Link>
       </header>
 
